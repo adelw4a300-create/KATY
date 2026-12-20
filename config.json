@@ -7,44 +7,44 @@
   "duration_sec": 50,
   "voice": "ar-EG-SalmaNeural",
   "voice_rate": "-8%",
-  "title": "KATY",
+  "title": "KATY — رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته",
   "intro_sub": "قصة غامضة · ٥٠ ثانية",
   "outro_sub": "فيديو واحد كل يوم",
-  "idea": "قصة «المرآة اللي بتتأخر ثانية» — كل يوم الصبح البنت تشوف نفسها في المرآة، بس انعكاسها بيتحرك بعدها بثانية واحدة. في الآخر بتكتشف إن اللي بيتأخر مش الانعكاس... هي.",
-  "script": "في كل صباح، تقف سلمى أمام مرآة غرفتها القديمة. ترفع يدها... لكن انعكاسها يرفعها بعد ثانية.\nتظن أنها تتوهم. تجرب مرة أخرى. نفس الشيء.\nتبتسم للصورة... فتبتسم الصورة بعدها بلحظة.\nتصرخ، فيصرخ انعكاسها بعد ثانية.\nتقرر تكسر المرآة. ترفع الكرسي...\nلكن اللي يتحطم مش الزجاج. اللي يتحطم هو اللي واقف قدامه.",
+  "idea": "رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غداً",
+  "script": "[الراوي — بصوت هادئ]\nالساعة الثانية فجراً، هاتفه رن. الرقم اللي ظاهر على الشاشة... رقمه هو.\n[صوت رنين هاتف]\nرد وهو بيترعش. سمع صوته هو بيقوله: اسمعني كويس، أنا انت، بس من بكرة.\n[همس]\nقاله: بكرة الصبح، متفتحش باب الشقة مهما سمعت صوت مين بره.\n[صوت خطوات بعيدة]\nسأله: ليه؟ الصوت سكت ثواني، وبعدين قاله: لأن اللي هيخبط... هيبقى شبهك بالظبط.\n[صوت خبط على باب]\nالمكالمة قطعت. وبص على الساعة، لقاها اتنين فجراً، بس التاريخ بقى بكرة.\n[الراوي — بصوت أعلى]\nوفي اللحظة دي، سمع خبط على الباب.",
   "scenes": [
     {
-      "text": "في كل صباح، تقف سلمى أمام مرآة غرفتها القديمة. ترفع يدها... لكن انعكاسها يرفعها بعد ثانية.",
-      "image_prompt": "young woman standing in front of an old ornate mirror in a dim bedroom, morning light through curtains, cinematic moody film still, 35mm",
+      "text": "تبدأ الحكاية بهدوء: رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غداً",
+      "image_prompt": "cinematic scene, رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غداً, moody lighting, film still",
       "image_url": ""
     },
     {
-      "text": "تظن أنها تتوهم. تجرب مرة أخرى. نفس الشيء.",
-      "image_prompt": "close up of a hand raised toward a dusty antique mirror, reflection slightly delayed, dark room, cinematic horror still",
+      "text": "في البداية، محدش لاحظ حاجة غريبة. في البداية، محدش لاحظ حاجة غريبة. في البداية، محدش لاحظ حاجة غريبة. في البداية،",
+      "image_prompt": "cinematic scene, رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غداً, moody lighting, film still",
       "image_url": ""
     },
     {
-      "text": "تبتسم للصورة... فتبتسم الصورة بعدها بلحظة.",
-      "image_prompt": "a woman's face reflected in an old mirror, faint smile, cold blue light, eerie atmosphere, cinematic close up",
+      "text": "بعدها بتظهر تفصيلة صغيرة تغيّر كل حاجة. بعدها بتظهر تفصيلة صغيرة تغيّر كل حاجة. بعدها بتظهر تفصيلة صغيرة تغيّر كل",
+      "image_prompt": "cinematic scene, رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غداً, moody lighting, film still",
       "image_url": ""
     },
     {
-      "text": "تصرخ، فيصرخ انعكاسها بعد ثانية.",
-      "image_prompt": "screaming woman facing a mirror in a dark room, distorted reflection, dramatic lighting, cinematic horror",
+      "text": "الحقيقة بتبدأ تبان شوية بشوية. الحقيقة بتبدأ تبان شوية بشوية. الحقيقة بتبدأ تبان شوية بشوية. الحقيقة بتبدأ تبان شوية بشوية.",
+      "image_prompt": "cinematic scene, رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غداً, moody lighting, film still",
       "image_url": ""
     },
     {
-      "text": "تقرر تكسر المرآة. ترفع الكرسي...",
-      "image_prompt": "woman holding a wooden chair raised in front of a large mirror, dark bedroom, tense cinematic moment",
+      "text": "ومفيش رجوع بعد اللي هيحصل. ومفيش رجوع بعد اللي هيحصل. ومفيش رجوع بعد اللي هيحصل. ومفيش رجوع بعد اللي هيحصل.",
+      "image_prompt": "cinematic scene, رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غداً, moody lighting, film still",
       "image_url": ""
     },
     {
-      "text": "لكن اللي يتحطم مش الزجاج. اللي يتحطم هو اللي واقف قدامه.",
-      "image_prompt": "shattered mirror on the floor, empty room, a single silhouette missing, dust in the air, cinematic ending shot",
+      "text": "وفي الآخر، الإجابة كانت قدامنا من الأول. وفي الآخر، الإجابة كانت قدامنا من الأول. وفي الآخر، الإجابة كانت قدامنا من",
+      "image_prompt": "cinematic scene, رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غداً, moody lighting, film still",
       "image_url": ""
     }
   ],
-  "description": "قصة قصيرة غامضة: مرآة قديمة وانعكاس يتأخر ثانية واحدة...",
+  "description": "قصة سينمائية قصيرة: رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غداً",
   "hashtags": "#قصة #غموض #شورت #KATY",
   "kie": {
     "enabled": false,
