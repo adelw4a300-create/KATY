@@ -7,44 +7,45 @@
   "duration_sec": 50,
   "voice": "ar-EG-SalmaNeural",
   "voice_rate": "-8%",
-  "title": "KATY — مكالمة من رقمك",
+  "title": "اتصل بنفسه من بكرة وحذّره من اللي هيخبط على الباب",
   "intro_sub": "قصة غامضة · ٥٠ ثانية",
   "outro_sub": "فيديو واحد كل يوم",
   "idea": "رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غداً",
-  "script": "الساعة اتنين بالليل، الموبايل رنّ. الرقم اللي على الشاشة كان رقمه هو.\nردّ وهو مش مصدّق. سمع صوته هو بيقوله: اسمعني كويس، أنا إنت، بس من بكرة.\nسأله: ليه؟ الصوت سكت ثواني، وبعدين قاله: لأن اللي هيخبط عليك بكرة، هيبقى شبهك بالظبط.\nالمكالمة قطعت. بصّ على الساعة، لقاها اتنين فجرًا، بس التاريخ بقى بكرة.\nقفل الباب بالمفتاح، وحطّ كرسي وراه. وقعد في النور يستنى الصبح.\nوفي اللحظة اللي الشمس فيها طلعت، سمع خبط على الباب.",
+  "character": "رجل مصري في أوائل الثلاثينات، شعر أسود قصير، تيشيرت رمادي",
+  "script": "اللي حصل بدأ كده: رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة\nسلمى سكتت، وقررت تراقب لوحدها.\nرجعت للمكان بالليل، والموبايل بيسجّل.\nقالها: «إنت شفتي اللي محدش شافه، وعشان كده جيتلك».\nفهمت إن رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من\nسلمى عرفت إن اللي شافته كان حقيقي، وإنها فهمت أخيرًا.",
   "scenes": [
     {
-      "text": "الساعة اتنين بالليل، الموبايل رنّ. الرقم اللي على الشاشة كان رقمه هو.",
-      "image_prompt": "cinematic night scene, a man in his thirties sitting on the edge of a bed in a dark room, phone glowing on the nightstand, blue moonlight through the window, film still",
+      "text": "الساعة اتنين بالليل، موبايله رن فجأة، والرقم اللي ظهر على الشاشة كان رقمه هو.",
+      "image_prompt": "Egyptian man in his early thirties, short black hair, grey t-shirt, waking up in a dark bedroom, glowing phone ringing beside him, blue night light, cinematic",
       "image_url": ""
     },
     {
-      "text": "ردّ وهو مش مصدّق. سمع صوته هو بيقوله: اسمعني كويس، أنا إنت، بس من بكرة.",
-      "image_prompt": "close-up of a man holding a phone to his ear, shocked expression, dark bedroom, cold blue light on his face, cinematic film still",
+      "text": "رد وهو إيده بتترعش، فسمع صوته بيقوله: اسمعني كويس، أنا انت، بس من بكرة.",
+      "image_prompt": "Egyptian man in his early thirties, short black hair, grey t-shirt, holding phone to his ear with trembling hand, shocked face, dark room, cinematic",
       "image_url": ""
     },
     {
-      "text": "سأله: ليه؟ الصوت سكت ثواني، وبعدين قاله: لأن اللي هيخبط عليك بكرة، هيبقى شبهك بالظبط.",
-      "image_prompt": "a man standing by a window at night, phone in hand, tense posture, city lights blurred outside, cinematic film still",
+      "text": "الصوت قاله: بكرة الصبح متفتحش باب الشقة، مهما سمعت مين بيخبط بره.",
+      "image_prompt": "Egyptian man in his early thirties, short black hair, grey t-shirt, sitting on bed edge listening to phone, staring at closed apartment door, dark hallway, cinematic",
       "image_url": ""
     },
     {
-      "text": "المكالمة قطعت. بصّ على الساعة، لقاها اتنين فجرًا، بس التاريخ بقى بكرة.",
-      "image_prompt": "close-up of a phone screen showing a clock at 2:00 AM and a date, man's hand holding it, dark room, cinematic film still",
+      "text": "سأله بخوف: ليه؟ فسكت لحظة وقاله: عشان اللي هيخبط هيبقى شبهك بالظبط.",
+      "image_prompt": "Close up of Egyptian man in his early thirties, short black hair, grey t-shirt, terrified expression, phone at his ear, long shadow on wall behind him, cinematic",
       "image_url": ""
     },
     {
-      "text": "قفل الباب بالمفتاح، وحطّ كرسي وراه. وقعد في النور يستنى الصبح.",
-      "image_prompt": "a man locking an apartment door and placing a chair against it, dim hallway light, tense atmosphere, cinematic film still",
+      "text": "المكالمة قطعت، وبص في الموبايل لقى التاريخ اتغير وبقى بكرة فعلاً.",
+      "image_prompt": "Egyptian man in his early thirties, short black hair, grey t-shirt, looking down at phone screen in darkness, face lit by screen light, worried, cinematic",
       "image_url": ""
     },
     {
-      "text": "وفي اللحظة اللي الشمس فيها طلعت، سمع خبط على الباب.",
-      "image_prompt": "morning light through a window, a man standing frozen facing a closed apartment door, shadow under the door, cinematic film still",
+      "text": "وفي نفس اللحظة، سمع خبط هادي على باب الشقة، وقلبه وقف.",
+      "image_prompt": "Closed apartment door from inside in darkness, door handle slowly turning, faint light under the door, scary mood, cinematic",
       "image_url": ""
     }
   ],
-  "description": "قصة سينمائية قصيرة: رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غدًا.",
+  "description": "مكالمة جاتله من رقمه هو، والصوت كان صوته. التحذير كان واضح: متفتحش الباب. بس الخبط بدأ فعلاً.",
   "hashtags": "#قصة #غموض #شورت #KATY",
   "kie": {
     "enabled": false,
@@ -54,6 +55,5 @@
     "credit_cap": 0,
     "approved": false
   },
-  "drive_folder_id": "12ggP8vGLhlDOQ1XG0oeKCu0p7xHDIG0p",
-  "character": "same main character in every scene: a man in his mid-thirties, short black hair, light stubble, plain dark grey t-shirt, consistent face and clothes"
+  "drive_folder_id": "12ggP8vGLhlDOQ1XG0oeKCu0p7xHDIG0p"
 }
