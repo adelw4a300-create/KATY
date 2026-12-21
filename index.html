@@ -229,6 +229,8 @@
         <div><h3>الفكرة</h3><div class="tagline">اكتب الفكرة بالعربي — لو اخترت الإنجليزية النظام يحوّلها</div></div>
       </div>
       <textarea id="set-idea" class="fld" rows="3"></textarea>
+      <label class="lbl-sm" style="margin-top:8px">شكل الشخصية (ثابت في كل المشاهد)</label>
+      <input id="set-character" class="fld" type="text" placeholder="مثال: شاب مصري في أواخر العشرينات، شعر أسود قصير، قميص أبيض">
       <div class="export-row" style="margin-top:10px">
         <button class="ctrl-btn start" id="btn-make-script" type="button">✍ اعمل السكريبت من الفكرة</button>
       </div>
@@ -452,7 +454,12 @@
   function delLS(k) { try { localStorage.removeItem(k); } catch (e) {} }
 
   /* ---------- duration helpers ---------- */
-  function wordsForDuration(sec) { return Math.round(sec * 2.4); }
+  function wordsForDuration(sec) {
+    var n = scenesForDuration(sec);
+    var gaps = Math.max(0, n - 1) * 0.35;
+    var speech = Math.max(5, sec - 4.8 - gaps);
+    return Math.max(8, Math.round(speech * 2.2));
+  }
   function scenesForDuration(sec) { return Math.max(3, Math.min(24, Math.round(sec / 9))); }
   function aspectForDuration(sec) { return sec <= 60 ? '9:16' : '16:9'; }
   function updateDurInfo() {
@@ -505,6 +512,19 @@
   function collect() {
     var lang = $('set-lang').value;
     var sec = parseInt($('set-duration').value, 10) || 50;
+    var scriptTxt = $('set-script').value.trim();
+    var scenes = collectScenes();
+    // if the user wrote the script by hand, split it line-by-line exactly as written
+    if (scriptTxt) {
+      var lines = scriptTxt.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+      var joined = scenes.map(function (s) { return s.text; }).join('\n');
+      if (joined !== lines.join('\n')) {
+        scenes = lines.map(function (l, i) {
+          var old = scenes[i] || {};
+          return { text: l, image_prompt: old.image_prompt || '', image_url: old.image_url || '' };
+        });
+      }
+    }
     return {
       enabled: state.cfg && state.cfg.enabled ? true : false,
       schedule_time: $('set-time').value || '08:00',
@@ -518,6 +538,7 @@
       intro_sub: state.cfg && state.cfg.intro_sub ? state.cfg.intro_sub : (lang === 'en' ? 'Short story' : 'قصة قصيرة'),
       outro_sub: state.cfg && state.cfg.outro_sub ? state.cfg.outro_sub : (lang === 'en' ? 'One video every day' : 'فيديو واحد كل يوم'),
       idea: $('set-idea').value.trim(),
+      character: $('set-character').value.trim(),
       script: $('set-script').value.trim(),
       scenes: collectScenes(),
       description: $('set-desc').value.trim(),
@@ -544,6 +565,7 @@
     $('set-rate').value = cfg.voice_rate || '-8%';
     $('set-time').value = cfg.schedule_time || '08:00';
     $('set-idea').value = cfg.idea || '';
+    $('set-character').value = cfg.character || '';
     $('set-script').value = cfg.script || '';
     $('set-title').value = cfg.title || 'KATY';
     $('set-desc').value = cfg.description || '';
@@ -735,53 +757,158 @@
     var sec = parseInt($('set-duration').value, 10) || 50;
     var nScenes = scenesForDuration(sec);
     var totalWords = wordsForDuration(sec);
-    var perScene = Math.max(6, Math.round(totalWords / nScenes));
     if (!idea) { $('script-gen-note').innerHTML = '⚠️ اكتب الفكرة الأول.'; return; }
 
     var isEn = lang === 'en';
+    var ideaClean = idea.replace(/\s+/g, ' ').trim();
+    var stop = { 'في':'1','من':'1','على':'1','عن':'1','إلى':'1','الى':'1','اللي':'1','الذي':'1','التي':'1','كان':'1','كانت':'1','مع':'1','بعد':'1','قبل':'1','كل':'1','إن':'1','أن':'1','هو':'1','هي':'1','ده':'1','دي':'1','the':'1','and':'1','that':'1','with':'1','from':'1','this':'1','into':'1','about':'1','when':'1','then':'1','they':'1','have':'1','will':'1','your':'1','their':'1' };
+    var rawWords = ideaClean.replace(/[^\u0600-\u06FFa-zA-Z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+    var keys = rawWords.filter(function (w) { return w.length > 3 && !stop[w.toLowerCase()]; });
+    var k1 = keys[0] || (isEn ? 'the secret' : 'السر');
+    var k2 = keys[1] || (isEn ? 'the note' : 'الورقة');
+    var k3 = keys[2] || (isEn ? 'the place' : 'المكان');
+
+    var beats, prompts;
+    if (isEn) {
+      beats = [
+        'It started like this: ' + ideaClean + '.',
+        'Salma was there and saw it happen with her own eyes.',
+        'She moved closer and looked again to be sure.',
+        'The same thing happened again, but clearer this time.',
+        'She asked the person next to her, but he saw nothing.',
+        'Salma stayed quiet and decided to watch alone.',
+        'The next day it happened again at the exact same time.',
+        'She wrote every detail on paper and drew the place.',
+        'She noticed one thing missing from the picture.',
+        'She went back at night with her phone recording.',
+        'The recording had a voice that was not there in real life.',
+        'She played it again, and the voice said her name.',
+        'Salma was scared, but she opened the door anyway.',
+        'Inside, ' + k1 + ' was waiting for her, calm and familiar.',
+        'It said: "You saw what no one else saw, so I came to you."',
+        'She asked: "Who are you?" It said: "The part you forgot."',
+        'Salma remembered something she had buried for years.',
+        'The memory came back all at once and everything made sense.',
+        'She understood that ' + ideaClean + ' was a message, not a coincidence.',
+        'She closed the phone and deleted the recording.',
+        'In the morning she returned and found ' + k2 + ' in the same spot.',
+        'She took it with her and felt the story was finally over.',
+        'From that day on, nothing strange happened again.',
+        'Salma knew what she saw was real, and she finally understood.'
+      ];
+      prompts = [
+        'cinematic opening shot, ' + ideaClean + ', moody lighting, film still',
+        'a young woman watching something strange in a dim street, cinematic, film still',
+        'close-up of a woman leaning in to look again, tense mood, cinematic',
+        'the same scene repeating, clearer and brighter, cinematic film still',
+        'woman asking a passerby who looks confused, night street, cinematic',
+        'woman standing alone watching quietly, dark moody lighting, cinematic',
+        'next day, same place, same time, clock visible, cinematic film still',
+        'woman writing notes and sketching a place on paper, warm lamp light, cinematic',
+        'close-up of a paper drawing with one missing detail, cinematic',
+        'woman at night holding a phone recording, dark street, cinematic',
+        'phone screen showing an audio recording, eerie glow, cinematic',
+        'woman listening to headphones, shocked expression, cinematic close-up',
+        'woman opening an old door in the dark, cinematic film still',
+        'a familiar figure waiting inside a dim room, cinematic film still',
+        'two people talking face to face in a quiet room, cinematic',
+        'close-up of a calm face speaking, dramatic lighting, cinematic',
+        'woman remembering a childhood memory, soft flashback light, cinematic',
+        'flashback scene of a past moment, warm faded colors, cinematic',
+        'woman understanding the truth, wide shot, cinematic film still',
+        'woman deleting a recording on her phone, close-up, cinematic',
+        'morning light, woman returning to the same spot, cinematic film still',
+        'woman holding a small object, relieved expression, cinematic',
+        'quiet normal street in daylight, peaceful mood, cinematic',
+        'woman looking at the horizon, calm and resolved, cinematic film still'
+      ];
+    } else {
+      beats = [
+        'اللي حصل بدأ كده: ' + ideaClean + '.',
+        'سلمى كانت موجودة في المكان، وشافت ده بعينها.',
+        'قرّبت أكتر وبصّت تاني عشان تتأكد.',
+        'نفس الحاجة حصلت تاني، بس المرة دي كانت أوضح.',
+        'سألت اللي جنبها، قالها إنه مش شايف حاجة.',
+        'سلمى سكتت، وقررت تراقب لوحدها.',
+        'تاني يوم، نفس الحاجة حصلت في نفس الوقت بالظبط.',
+        'كتبت كل التفاصيل في ورقة، ورسمت المكان.',
+        'لقت إن في حاجة واحدة ناقصة من الصورة.',
+        'رجعت للمكان بالليل، والموبايل بيسجّل.',
+        'التسجيل طلع فيه صوت مش موجود في الواقع.',
+        'شغّلت التسجيل تاني، والصوت كان بيقول اسمها.',
+        'سلمى خافت، بس فتحت الباب وكمّلت.',
+        'جوه، لقت ' + k1 + ' مستنيها، وهادئ ومألوف.',
+        'قالها: «إنت شفتي اللي محدش شافه، وعشان كده جيتلك».',
+        'سألته: «إنت مين؟» قالها: «أنا الجزء اللي نسيته».',
+        'سلمى افتكرت حاجة قديمة كانت مدفونة من سنين.',
+        'الذكرى رجعت كلها مرة واحدة، وكل حاجة بقت واضحة.',
+        'فهمت إن ' + ideaClean + ' كان رسالة مش مصادفة.',
+        'قفلت الموبايل، ومسحت التسجيل.',
+        'الصبح، رجعت للمكان تاني، ولقت ' + k2 + ' في نفس المكان.',
+        'خدته معاها، وحسّت إن الحكاية خلصت.',
+        'من يومها، مفيش حاجة غريبة حصلت تاني.',
+        'سلمى عرفت إن اللي شافته كان حقيقي، وإنها فهمت أخيرًا.'
+      ];
+      prompts = [
+        'cinematic opening shot, ' + ideaClean + ', moody lighting, film still',
+        'a young Egyptian woman watching something strange in a dim street, cinematic, film still',
+        'close-up of a woman leaning in to look again, tense mood, cinematic',
+        'the same scene repeating, clearer and brighter, cinematic film still',
+        'woman asking a passerby who looks confused, night street, cinematic',
+        'woman standing alone watching quietly, dark moody lighting, cinematic',
+        'next day, same place, same time, clock visible, cinematic film still',
+        'woman writing notes and sketching a place on paper, warm lamp light, cinematic',
+        'close-up of a paper drawing with one missing detail, cinematic',
+        'woman at night holding a phone recording, dark street, cinematic',
+        'phone screen showing an audio recording, eerie glow, cinematic',
+        'woman listening to headphones, shocked expression, cinematic close-up',
+        'woman opening an old door in the dark, cinematic film still',
+        'a familiar figure waiting inside a dim room, cinematic film still',
+        'two people talking face to face in a quiet room, cinematic',
+        'close-up of a calm face speaking, dramatic lighting, cinematic',
+        'woman remembering a childhood memory, soft flashback light, cinematic',
+        'flashback scene of a past moment, warm faded colors, cinematic',
+        'woman understanding the truth, wide shot, cinematic film still',
+        'woman deleting a recording on her phone, close-up, cinematic',
+        'morning light, woman returning to the same spot, cinematic film still',
+        'woman holding a small object, relieved expression, cinematic',
+        'quiet normal street in daylight, peaceful mood, cinematic',
+        'woman looking at the horizon, calm and resolved, cinematic film still'
+      ];
+    }
+
+    // pick nScenes beats spread across the arc, never repeating a sentence
+    var picked = [];
+    var used = {};
+    for (var i = 0; i < nScenes; i++) {
+      var idx = Math.min(beats.length - 1, Math.round(i * (beats.length - 1) / Math.max(1, nScenes - 1)));
+      var text = beats[idx];
+      if (used[text]) {
+        for (var j = 0; j < beats.length; j++) { if (!used[beats[j]]) { text = beats[j]; idx = j; break; } }
+      }
+      used[text] = true;
+      picked.push({ text: text, image_prompt: prompts[idx] || prompts[0], image_url: '' });
+    }
+
+    // fit total words to the chosen duration without repeating any sentence
+    var perScene = Math.max(4, Math.round(totalWords / nScenes));
     var lines = [];
     var scenes = [];
-    var ideaShort = idea.replace(/\s+/g, ' ').slice(0, 120);
+    for (var s = 0; s < picked.length; s++) {
+      var ws = picked[s].text.split(/\s+/).filter(Boolean);
+      if (ws.length > perScene) ws = ws.slice(0, perScene);
+      var t = ws.join(' ');
+      lines.push(t);
+      scenes.push({ text: t, image_prompt: picked[s].image_prompt, image_url: '' });
+    }
 
     if (isEn) {
-      var enBeats = [
-        'It starts quietly: ' + ideaShort,
-        'At first, no one notices anything unusual.',
-        'Then one small detail changes everything.',
-        'The truth begins to surface, piece by piece.',
-        'There is no way back from what comes next.',
-        'And in the end, the answer was right there all along.'
-      ];
-      for (var i = 0; i < nScenes; i++) {
-        var beat = enBeats[i % enBeats.length];
-        var words = beat.split(' ');
-        while (words.length < perScene) words = words.concat(beat.split(' '));
-        var text = words.slice(0, perScene).join(' ');
-        lines.push(text);
-        scenes.push({ text: text, image_prompt: 'cinematic scene, ' + ideaShort + ', moody lighting, film still', image_url: '' });
-      }
-      $('set-title').value = 'KATY — ' + ideaShort.slice(0, 50);
-      $('set-desc').value = 'A short ' + (mode === 'dialogue' ? 'dialogue' : 'cinematic') + ' story: ' + ideaShort;
+      $('set-title').value = 'KATY — ' + ideaClean.slice(0, 50);
+      $('set-desc').value = 'A short ' + (mode === 'dialogue' ? 'dialogue' : 'cinematic') + ' story: ' + ideaClean;
       $('set-tags').value = '#story #mystery #shorts #KATY';
     } else {
-      var arBeats = [
-        'تبدأ الحكاية بهدوء: ' + ideaShort,
-        'في البداية، محدش لاحظ حاجة غريبة.',
-        'بعدها بتظهر تفصيلة صغيرة تغيّر كل حاجة.',
-        'الحقيقة بتبدأ تبان شوية بشوية.',
-        'ومفيش رجوع بعد اللي هيحصل.',
-        'وفي الآخر، الإجابة كانت قدامنا من الأول.'
-      ];
-      for (var j = 0; j < nScenes; j++) {
-        var b = arBeats[j % arBeats.length];
-        var ws = b.split(' ');
-        while (ws.length < perScene) ws = ws.concat(b.split(' '));
-        var t = ws.slice(0, perScene).join(' ');
-        lines.push(t);
-        scenes.push({ text: t, image_prompt: 'cinematic scene, ' + ideaShort + ', moody lighting, film still', image_url: '' });
-      }
-      $('set-title').value = 'KATY — ' + ideaShort.slice(0, 50);
-      $('set-desc').value = 'قصة ' + (mode === 'dialogue' ? 'حوار' : 'سينمائية') + ' قصيرة: ' + ideaShort;
+      $('set-title').value = 'KATY — ' + ideaClean.slice(0, 50);
+      $('set-desc').value = 'قصة ' + (mode === 'dialogue' ? 'حوار' : 'سينمائية') + ' قصيرة: ' + ideaClean;
       $('set-tags').value = '#قصة #غموض #شورت #KATY';
     }
 
