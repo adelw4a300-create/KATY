@@ -1,7 +1,7 @@
 {
   "file": "shorts/katy_short.mp4",
   "duration_sec": 97.29,
-  "size_bytes": 10375975,
+  "size_bytes": 10317807,
   "width": 1080,
   "height": 1920,
   "fps": 30,
@@ -12,7 +12,7 @@
   "hashtags": "#قصة #غموض #شورت #KATY",
   "kie_used": 0,
   "kie_note": "",
-  "built_at": "2026-12-21T04:58:39Z",
-  "commit": "5f4405052a50447cfb97a48fb1221ef8b67f1f19",
-  "run": "50730978450"
+  "built_at": "2026-12-21T05:01:35Z",
+  "commit": "227f10e1f86e6f66f1ad96324757e00320039dc0",
+  "run": "50731852025"
 }
