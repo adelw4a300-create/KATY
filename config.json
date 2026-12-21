@@ -7,44 +7,44 @@
   "duration_sec": 50,
   "voice": "ar-EG-SalmaNeural",
   "voice_rate": "-8%",
-  "title": "KATY — رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته",
+  "title": "KATY — مكالمة من رقمك",
   "intro_sub": "قصة غامضة · ٥٠ ثانية",
   "outro_sub": "فيديو واحد كل يوم",
   "idea": "رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غداً",
-  "script": "[الراوي — بصوت هادئ]\nالساعة الثانية فجراً، هاتفه رن. الرقم اللي ظاهر على الشاشة... رقمه هو.\n[صوت رنين هاتف]\nرد وهو بيترعش. سمع صوته هو بيقوله: اسمعني كويس، أنا انت، بس من بكرة.\n[همس]\nقاله: بكرة الصبح، متفتحش باب الشقة مهما سمعت صوت مين بره.\n[صوت خطوات بعيدة]\nسأله: ليه؟ الصوت سكت ثواني، وبعدين قاله: لأن اللي هيخبط... هيبقى شبهك بالظبط.\n[صوت خبط على باب]\nالمكالمة قطعت. وبص على الساعة، لقاها اتنين فجراً، بس التاريخ بقى بكرة.\n[الراوي — بصوت أعلى]\nوفي اللحظة دي، سمع خبط على الباب.",
+  "script": "الساعة اتنين بالليل، الموبايل رنّ. الرقم اللي على الشاشة كان رقمه هو.\nردّ وهو مش مصدّق. سمع صوته هو بيقوله: اسمعني كويس، أنا إنت، بس من بكرة.\nسأله: ليه؟ الصوت سكت ثواني، وبعدين قاله: لأن اللي هيخبط عليك بكرة، هيبقى شبهك بالظبط.\nالمكالمة قطعت. بصّ على الساعة، لقاها اتنين فجرًا، بس التاريخ بقى بكرة.\nقفل الباب بالمفتاح، وحطّ كرسي وراه. وقعد في النور يستنى الصبح.\nوفي اللحظة اللي الشمس فيها طلعت، سمع خبط على الباب.",
   "scenes": [
     {
-      "text": "تبدأ الحكاية بهدوء: رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غداً",
-      "image_prompt": "cinematic scene, رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غداً, moody lighting, film still",
+      "text": "الساعة اتنين بالليل، الموبايل رنّ. الرقم اللي على الشاشة كان رقمه هو.",
+      "image_prompt": "cinematic night scene, a man in his thirties sitting on the edge of a bed in a dark room, phone glowing on the nightstand, blue moonlight through the window, film still",
       "image_url": ""
     },
     {
-      "text": "في البداية، محدش لاحظ حاجة غريبة. في البداية، محدش لاحظ حاجة غريبة. في البداية، محدش لاحظ حاجة غريبة. في البداية،",
-      "image_prompt": "cinematic scene, رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غداً, moody lighting, film still",
+      "text": "ردّ وهو مش مصدّق. سمع صوته هو بيقوله: اسمعني كويس، أنا إنت، بس من بكرة.",
+      "image_prompt": "close-up of a man holding a phone to his ear, shocked expression, dark bedroom, cold blue light on his face, cinematic film still",
       "image_url": ""
     },
     {
-      "text": "بعدها بتظهر تفصيلة صغيرة تغيّر كل حاجة. بعدها بتظهر تفصيلة صغيرة تغيّر كل حاجة. بعدها بتظهر تفصيلة صغيرة تغيّر كل",
-      "image_prompt": "cinematic scene, رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غداً, moody lighting, film still",
+      "text": "سأله: ليه؟ الصوت سكت ثواني، وبعدين قاله: لأن اللي هيخبط عليك بكرة، هيبقى شبهك بالظبط.",
+      "image_prompt": "a man standing by a window at night, phone in hand, tense posture, city lights blurred outside, cinematic film still",
       "image_url": ""
     },
     {
-      "text": "الحقيقة بتبدأ تبان شوية بشوية. الحقيقة بتبدأ تبان شوية بشوية. الحقيقة بتبدأ تبان شوية بشوية. الحقيقة بتبدأ تبان شوية بشوية.",
-      "image_prompt": "cinematic scene, رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غداً, moody lighting, film still",
+      "text": "المكالمة قطعت. بصّ على الساعة، لقاها اتنين فجرًا، بس التاريخ بقى بكرة.",
+      "image_prompt": "close-up of a phone screen showing a clock at 2:00 AM and a date, man's hand holding it, dark room, cinematic film still",
       "image_url": ""
     },
     {
-      "text": "ومفيش رجوع بعد اللي هيحصل. ومفيش رجوع بعد اللي هيحصل. ومفيش رجوع بعد اللي هيحصل. ومفيش رجوع بعد اللي هيحصل.",
-      "image_prompt": "cinematic scene, رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غداً, moody lighting, film still",
+      "text": "قفل الباب بالمفتاح، وحطّ كرسي وراه. وقعد في النور يستنى الصبح.",
+      "image_prompt": "a man locking an apartment door and placing a chair against it, dim hallway light, tense atmosphere, cinematic film still",
       "image_url": ""
     },
     {
-      "text": "وفي الآخر، الإجابة كانت قدامنا من الأول. وفي الآخر، الإجابة كانت قدامنا من الأول. وفي الآخر، الإجابة كانت قدامنا من",
-      "image_prompt": "cinematic scene, رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غداً, moody lighting, film still",
+      "text": "وفي اللحظة اللي الشمس فيها طلعت، سمع خبط على الباب.",
+      "image_prompt": "morning light through a window, a man standing frozen facing a closed apartment door, shadow under the door, cinematic film still",
       "image_url": ""
     }
   ],
-  "description": "قصة سينمائية قصيرة: رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غداً",
+  "description": "قصة سينمائية قصيرة: رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غدًا.",
   "hashtags": "#قصة #غموض #شورت #KATY",
   "kie": {
     "enabled": false,
@@ -54,5 +54,6 @@
     "credit_cap": 0,
     "approved": false
   },
-  "drive_folder_id": "12ggP8vGLhlDOQ1XG0oeKCu0p7xHDIG0p"
+  "drive_folder_id": "12ggP8vGLhlDOQ1XG0oeKCu0p7xHDIG0p",
+  "character": "same main character in every scene: a man in his mid-thirties, short black hair, light stubble, plain dark grey t-shirt, consistent face and clothes"
 }
