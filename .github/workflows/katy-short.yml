@@ -138,6 +138,7 @@ jobs:
 
       - name: Upload to Google Drive (folder KATY)
         if: steps.build.outcome == 'success'
+        continue-on-error: true
         env:
           GDRIVE_SA_JSON: ${{ secrets.GDRIVE_SA_JSON }}
           GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
