@@ -46,37 +46,37 @@ jobs:
           now = datetime.datetime.now(ZoneInfo(tz)) if ZoneInfo else datetime.datetime.utcnow()
           hhmm = now.strftime("%H:%M")
           due = (hhmm == st)
+          event = os.environ.get("EVENT_NAME", "")
+          state = os.environ.get("STATE", "off")
+          if event == "workflow_dispatch":
+              should = True
+          elif event == "schedule":
+              should = (state != "off") and enabled and due
+          else:
+              should = (state != "off") and enabled
           print(f"enabled={'true' if enabled else 'false'}")
           print(f"due={'true' if due else 'false'}")
-          print(f"now={hhmm} tz={tz} schedule={st}")
+          print(f"should_run={'true' if should else 'false'}")
+          print(f"now={hhmm} tz={tz} schedule={st} event={event} state={state}")
           PY
-
-      - name: Skip when system is stopped
-        if: steps.state.outputs.state == 'off' || steps.sched.outputs.enabled == 'false'
-        run: |
-          echo "System is OFF (system_state.txt / config.json enabled=false) — skipping."
-          exit 0
-
-      - name: Skip when not scheduled time
-        if: github.event_name == 'schedule' && steps.sched.outputs.due != 'true'
-        run: |
-          echo "Not the configured schedule time — skipping this hourly tick."
-          exit 0
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          STATE: ${{ steps.state.outputs.state }}
 
       - uses: actions/setup-python@v5
-        if: steps.state.outputs.state != 'off' && steps.sched.outputs.enabled != 'false' && (github.event_name != 'schedule' || steps.sched.outputs.due == 'true')
+        if: steps.sched.outputs.should_run == 'true'
         with:
           python-version: "3.11"
 
       - name: Install ffmpeg + python deps
-        if: steps.state.outputs.state != 'off' && steps.sched.outputs.enabled != 'false' && (github.event_name != 'schedule' || steps.sched.outputs.due == 'true')
+        if: steps.sched.outputs.should_run == 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
           pip install --quiet edge-tts google-api-python-client google-auth
 
       - name: Download Arabic font (Cairo)
-        if: steps.state.outputs.state != 'off' && steps.sched.outputs.enabled != 'false' && (github.event_name != 'schedule' || steps.sched.outputs.due == 'true')
+        if: steps.sched.outputs.should_run == 'true'
         run: |
           mkdir -p fonts
           curl -sL -o fonts/Cairo.ttf "https://github.com/google/fonts/raw/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf"
@@ -84,7 +84,7 @@ jobs:
 
       - name: Build the KATY short
         id: build
-        if: steps.state.outputs.state != 'off' && steps.sched.outputs.enabled != 'false' && (github.event_name != 'schedule' || steps.sched.outputs.due == 'true')
+        if: steps.sched.outputs.should_run == 'true'
         continue-on-error: true
         env:
           KIE_API_KEY: ${{ secrets.KIE_API_KEY }}
