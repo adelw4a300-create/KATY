@@ -65,6 +65,12 @@ TITLE = CFG.get("title") or "KATY"
 INTRO_SUB = CFG.get("intro_sub") or ("Short story" if IS_EN else "قصة قصيرة")
 OUTRO_SUB = CFG.get("outro_sub") or ("One video every day" if IS_EN else "فيديو واحد كل يوم")
 CHARACTER = (CFG.get("character") or "").strip()
+if not CHARACTER:
+    CHARACTER = ("same main character in every scene: a young Egyptian woman in her late twenties, "
+                 "shoulder-length dark hair, plain light beige shirt, no glasses, consistent face and clothes"
+                 if not IS_EN else
+                 "same main character in every scene: a young woman in her late twenties, "
+                 "shoulder-length dark hair, plain light beige shirt, consistent face and clothes")
 
 SCENES = []
 for s in CFG.get("scenes") or []:
@@ -86,6 +92,20 @@ if not SCENES:
 
 if not SCENES:
     print("ERROR: no scenes and no script in config.json", file=sys.stderr)
+    sys.exit(1)
+
+# --- remove exact duplicate scene texts (never repeat a sentence) ---
+_seen = set()
+_dedup = []
+for _s in SCENES:
+    _key = " ".join(_s["text"].split())
+    if _key in _seen:
+        continue
+    _seen.add(_key)
+    _dedup.append(_s)
+SCENES = _dedup
+if not SCENES:
+    print("ERROR: all scenes were duplicates", file=sys.stderr)
     sys.exit(1)
 
 INTRO = 2.2
@@ -407,10 +427,22 @@ def main():
         clips.append(cp)
 
     def card(text, sub, path, d):
+        def esc_dt(s):
+            return (str(s).replace("\\", "\\\\").replace(":", "\\:")
+                    .replace("'", "\u2019").replace("%", "\\%"))
+        t_esc = esc_dt(text)
+        s_esc = esc_dt(sub)
+        # auto-fit title: shrink font until the text fits inside the frame width
+        max_w = W - 120
+        base = 150 if H > W else 120
+        size = base
+        # rough width estimate: ~0.55 * fontsize per char (Arabic ~0.5)
+        while size > 40 and len(str(text)) * size * 0.55 > max_w:
+            size -= 4
         run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"color=c=0x08080f:s={W}x{H}:d={d}:r={FPS}",
-             "-vf", f"drawtext=fontfile={FONT}:text='{text}':fontcolor=white:fontsize={150 if H > W else 120}:"
+             "-vf", f"drawtext=fontfile={FONT}:text='{t_esc}':fontcolor=white:fontsize={size}:"
                     f"x=(w-text_w)/2:y=(h/2)-120:alpha='if(lt(t,0.6),t/0.6,1)',"
-                    f"drawtext=fontfile={FONT}:text='{sub}':fontcolor=0x9a9ab0:fontsize=52:"
+                    f"drawtext=fontfile={FONT}:text='{s_esc}':fontcolor=0x9a9ab0:fontsize=52:"
                     f"x=(w-text_w)/2:y=(h/2)+90:alpha='if(lt(t,0.9),t/0.9,1)'",
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", path])
 
