@@ -4,549 +4,328 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0a0a12">
-<title>KATY — فيديو شورت يومي</title>
+<title>كاتي — إنشاء فيديو تلقائي</title>
 <style>
   :root{
-    --bg:#08080f; --bg2:#0e0e1a; --card:rgba(255,255,255,.045); --card-hi:rgba(255,255,255,.08);
-    --line:rgba(255,255,255,.10); --txt:#f2f2f7; --dim:#9a9ab0;
-    --pink:#ff3d7f; --violet:#8b5cf6; --cyan:#22d3ee; --amber:#fbbf24; --green:#34d399; --red:#f87171;
+    --bg:#08080f; --card:rgba(255,255,255,.05); --card-hi:rgba(255,255,255,.085);
+    --line:rgba(255,255,255,.11); --txt:#f4f4f8; --dim:#a0a0b8;
+    --pink:#ff3d7f; --violet:#8b5cf6; --cyan:#22d3ee; --green:#34d399; --red:#f87171; --amber:#fbbf24;
     --radius:22px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
-  body{background:var(--bg);color:var(--txt);font-family:"Segoe UI","Tahoma","Noto Naskh Arabic",Arial,sans-serif;min-height:100vh;line-height:1.65;overflow-x:hidden;padding:0 0 40px}
-  body::before{content:"";position:fixed;inset:-20% -20% auto -20%;height:70vh;
-    background:radial-gradient(45% 55% at 25% 20%, rgba(255,61,127,.20), transparent 70%),
+  body{
+    background:var(--bg);color:var(--txt);
+    font-family:"Segoe UI","Tahoma","Noto Naskh Arabic",Arial,sans-serif;
+    min-height:100vh;line-height:1.7;overflow-x:hidden;padding:0 0 44px;
+  }
+  body::before{
+    content:"";position:fixed;inset:-20% -20% auto -20%;height:70vh;
+    background:
+      radial-gradient(45% 55% at 25% 20%, rgba(255,61,127,.22), transparent 70%),
       radial-gradient(45% 55% at 78% 8%, rgba(139,92,246,.22), transparent 70%),
-      radial-gradient(40% 50% at 50% 60%, rgba(34,211,238,.10), transparent 70%);
-    filter:blur(20px);pointer-events:none;z-index:0}
-  .wrap{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:0 18px}
-  header{padding:34px 0 22px;text-align:center}
-  .logo{font-size:44px;font-weight:800;letter-spacing:6px;background:linear-gradient(100deg,var(--pink),var(--violet) 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;margin:0;line-height:1.1}
+      radial-gradient(40% 50% at 50% 60%, rgba(34,211,238,.11), transparent 70%);
+    filter:blur(22px);pointer-events:none;z-index:0;
+  }
+  .wrap{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:0 18px}
+  header{padding:32px 0 18px;text-align:center}
+  .logo{
+    font-size:44px;font-weight:800;letter-spacing:3px;margin:0;line-height:1.15;
+    background:linear-gradient(100deg,var(--pink),var(--violet) 55%,var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
   .tag{margin:8px 0 0;color:var(--dim);font-size:15px}
-  .pill{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:7px 15px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;color:#cfcfe0}
-  .dot{width:7px;height:7px;border-radius:50%;background:#6b6b85}
-  .dot.on{background:var(--green);box-shadow:0 0 10px var(--green)}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;margin-top:12px;
+    padding:6px 15px;border-radius:999px;background:var(--card);border:1px solid var(--line);
+    font-size:13px;color:#d6d6e8;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
 
-  .btns{display:flex;flex-direction:column;gap:14px;margin:26px 0 8px}
-  .btn{display:flex;align-items:center;gap:16px;width:100%;padding:22px 20px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(160deg,var(--card-hi),var(--card));color:var(--txt);font-family:inherit;font-size:19px;font-weight:700;text-align:right;cursor:pointer;transition:transform .16s ease,border-color .16s ease;position:relative;overflow:hidden}
-  .btn:active{transform:scale(.975)}
-  .btn .ico{flex:0 0 46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.07)}
-  .btn .lbl{flex:1;display:flex;flex-direction:column;gap:2px}
-  .btn .sub{font-size:12.5px;font-weight:500;color:var(--dim)}
-  .btn .arrow{color:var(--dim);font-size:18px;transition:transform .2s}
-  .btn[aria-expanded="true"]{border-color:rgba(255,61,127,.55);background:linear-gradient(160deg,rgba(255,61,127,.16),rgba(139,92,246,.10))}
-  .btn[aria-expanded="true"] .arrow{transform:rotate(-90deg)}
-  .btn.dialogue .ico{background:linear-gradient(140deg,rgba(255,61,127,.30),rgba(255,61,127,.10))}
-  .btn.cinema .ico{background:linear-gradient(140deg,rgba(34,211,238,.26),rgba(139,92,246,.16))}
-  .btn.steps .ico{background:linear-gradient(140deg,rgba(251,191,36,.26),rgba(251,191,36,.08))}
+  .card{
+    margin-top:18px;padding:22px 20px;border-radius:var(--radius);
+    border:1px solid var(--line);
+    background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.025));
+  }
+  .card h2{margin:0 0 6px;font-size:19px;font-weight:800}
+  .lead{margin:0 0 16px;color:var(--dim);font-size:13.5px}
 
-  .panel{display:none;margin-top:16px;padding:22px 20px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.02));animation:rise .28s ease both}
-  .panel.open{display:block}
-  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  .panel h2{margin:0 0 4px;font-size:20px}
-  .panel .lead{margin:0 0 18px;color:var(--dim);font-size:14px}
-
-  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-  .chip{font-size:12.5px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#d6d6e6}
-  .chip.hot{background:rgba(255,61,127,.14);border-color:rgba(255,61,127,.35);color:#ffb3cb}
-  .chip.cool{background:rgba(34,211,238,.12);border-color:rgba(34,211,238,.32);color:#a5eefb}
-
-  .rows{display:flex;flex-direction:column;gap:12px}
-  .row{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:15px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
-  .row .k{flex:0 0 auto;font-size:12px;color:var(--dim);min-width:84px;padding-top:2px}
-  .row .v{flex:1;font-size:14.5px;color:#e8e8f2}
-  .row .v b{color:#fff}
-
-  .steps{display:flex;flex-direction:column;gap:10px;margin-top:4px}
-  .step{display:flex;gap:14px;align-items:center;padding:15px 16px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}
-  .num{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:16px;background:linear-gradient(150deg,rgba(255,61,127,.28),rgba(139,92,246,.22));border:1px solid rgba(255,255,255,.10)}
-  .step .t{flex:1}
-  .step .t b{display:block;font-size:15.5px;margin-bottom:1px}
-  .step .t span{font-size:12.5px;color:var(--dim)}
-
-  .note{margin-top:18px;padding:14px 16px;border-radius:15px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.22);font-size:13px;color:#f5e2b0}
-  .note b{color:#ffd97a}
-  .note.ok{background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.25);color:#b8f5dc}
-  .note.err{background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.28);color:#ffc9c9}
-
-  .ready{margin-top:18px;padding:16px 16px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
-  .ready-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
-  .ready-head h3{margin:0;font-size:15px;font-weight:800;color:#fff}
-  .ready-head .tagline{font-size:11.5px;color:var(--dim);font-weight:500;margin-top:1px}
-  .copy-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:11px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;color:#fff;border:1px solid rgba(255,61,127,.45);background:linear-gradient(150deg,rgba(255,61,127,.28),rgba(139,92,246,.20));transition:transform .14s ease}
-  .copy-btn:active{transform:scale(.96)}
-  .copy-btn.done{border-color:rgba(52,211,153,.55);background:linear-gradient(150deg,rgba(52,211,153,.28),rgba(34,211,238,.18))}
-  .idea-line{font-size:14px;color:#ffd0e0;margin:0 0 12px;padding:11px 13px;border-radius:12px;background:rgba(255,61,127,.10);border:1px solid rgba(255,61,127,.22)}
-  .idea-line b{color:#fff}
-  .idea-line.cool{color:#bdeffb;background:rgba(34,211,238,.09);border-color:rgba(34,211,238,.22)}
-  .script-body{white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.95;color:#e8e8f2;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.06);padding:14px 15px;border-radius:13px;margin:0;font-family:inherit}
-
-  .ctrl{margin:18px 0 4px;padding:18px 18px 16px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.02))}
-  .ctrl-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-  .ctrl-head h3{margin:0;font-size:16px;font-weight:800}
-  .state-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-size:12.5px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#cfcfe0}
-  .state-pill .sdot{width:8px;height:8px;border-radius:50%;background:#6b6b85}
-  .state-pill.on .sdot{background:var(--green);box-shadow:0 0 10px var(--green)}
-  .state-pill.off .sdot{background:var(--red);box-shadow:0 0 10px var(--red)}
-  .ctrl-row{display:flex;gap:10px;flex-wrap:wrap}
-  .ctrl-btn{flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 16px;border-radius:14px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:800;color:#fff;border:1px solid var(--line);background:rgba(255,255,255,.06);transition:transform .14s ease}
-  .ctrl-btn:active{transform:scale(.97)}
-  .ctrl-btn.start{border-color:rgba(52,211,153,.45);background:linear-gradient(150deg,rgba(52,211,153,.26),rgba(34,211,238,.14))}
-  .ctrl-btn.stop{border-color:rgba(248,113,113,.45);background:linear-gradient(150deg,rgba(248,113,113,.24),rgba(255,61,127,.14))}
-  .ctrl-btn.ghost{flex:1 1 100%;font-size:13.5px;font-weight:600;color:#cfcfe0}
-  .ctrl-btn[disabled]{opacity:.45;cursor:not-allowed}
-  .ctrl-note{margin:12px 0 0;font-size:12px;color:var(--dim);line-height:1.8}
-  .ctrl-note b{color:#e8e8f2}
-  .export-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  .export-row a,.export-row button{flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 14px;border-radius:13px;text-decoration:none;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:700;color:#fff;border:1px solid rgba(34,211,238,.35);background:linear-gradient(150deg,rgba(34,211,238,.20),rgba(139,92,246,.14))}
-  .export-row a:active,.export-row button:active{transform:scale(.97)}
+  label.lbl{display:block;font-size:13.5px;font-weight:700;color:#e6e6f2;margin:14px 0 6px}
+  label.lbl:first-of-type{margin-top:0}
+  .hint{font-size:12px;color:var(--dim);margin-top:5px}
 
   input,select,textarea{font-family:inherit}
-  .fld{width:100%;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);border-radius:11px;color:#e8e8f2;padding:10px 12px;font-size:13.5px;line-height:1.8}
-  .fld.sm{width:auto;padding:8px 10px;font-size:13.5px}
-  .fld:focus{outline:none;border-color:rgba(255,61,127,.5)}
-  .lbl-sm{font-size:12px;color:var(--dim);display:block;margin-bottom:4px}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .chk{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#e8e8f2;cursor:pointer}
+  .fld{
+    width:100%;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;color:var(--txt);padding:12px 14px;font-size:15px;line-height:1.75;
+    transition:border-color .15s;
+  }
+  .fld:focus{outline:none;border-color:rgba(255,61,127,.65)}
+  textarea.fld{resize:vertical;min-height:105px}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+  @media(max-width:460px){.grid2{grid-template-columns:1fr}}
+
+  .run-btn{
+    width:100%;margin-top:18px;padding:17px 20px;border-radius:16px;border:none;
+    cursor:pointer;font-family:inherit;font-size:18px;font-weight:800;color:#fff;
+    background:linear-gradient(120deg,var(--pink),var(--violet));
+    box-shadow:0 8px 26px rgba(255,61,127,.28);
+    transition:transform .14s ease,opacity .14s ease;
+  }
+  .run-btn:active{transform:scale(.98)}
+  .run-btn[disabled]{opacity:.55;cursor:not-allowed}
+
+  .status{
+    margin-top:14px;padding:12px 14px;border-radius:14px;font-size:13.5px;
+    background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);
+    color:#e2e2f0;display:none;line-height:1.8;white-space:pre-wrap;
+  }
+  .status.show{display:block}
+  .status.ok{background:rgba(52,211,153,.10);border-color:rgba(52,211,153,.35);color:#c3fae5}
+  .status.err{background:rgba(248,113,113,.10);border-color:rgba(248,113,113,.35);color:#ffd0d0}
+  .status.warn{background:rgba(251,191,36,.10);border-color:rgba(251,191,36,.35);color:#fde8b2}
+
+  .row-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .sec-btn{
+    flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    padding:12px 14px;border-radius:13px;border:1px solid var(--line);cursor:pointer;
+    background:rgba(255,255,255,.06);color:var(--txt);text-decoration:none;
+    font-family:inherit;font-size:13.5px;font-weight:700;
+  }
+  .sec-btn:active{transform:scale(.98)}
+  .sec-btn.accent{border-color:rgba(34,211,238,.38);background:linear-gradient(150deg,rgba(34,211,238,.18),rgba(139,92,246,.14))}
+
+  .head-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .head-row h3{margin:0;font-size:16px;font-weight:800}
+  .video-box{margin-top:10px;border-radius:15px;overflow:hidden;border:1px solid var(--line);background:#000}
+  .video-box video{display:block;width:100%;max-height:440px;background:#000}
+  .meta-line{font-size:12.5px;color:var(--dim);margin-top:4px}
+
+  .toggle-btn{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:15px 18px;border-radius:18px;border:1px solid var(--line);
+    background:var(--card);color:var(--txt);cursor:pointer;font-family:inherit;
+    font-size:15px;font-weight:700;margin-top:16px;
+  }
+  .panel{display:none;margin-top:10px}
+  .panel.open{display:block}
+  .chk{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#eaeaf4;cursor:pointer;margin-top:10px}
   .chk input{width:18px;height:18px;accent-color:#ff3d7f}
-  .badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);color:#cfcfe0;margin-inline-start:6px}
-  .badge.off{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.3);color:#ffc9c9}
-  .badge.on{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.3);color:#b8f5dc}
-  .video-box{margin-top:14px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
-  .video-box video{display:block;width:100%;max-height:420px;background:#000}
-  .log-box{margin-top:10px;font-size:12.5px;color:#cfcfe0;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:10px 12px;white-space:pre-wrap;line-height:1.8}
-  footer{margin-top:30px;text-align:center;color:#5f5f78;font-size:12px;line-height:1.9}
-  footer .sep{opacity:.4;margin:0 6px}
+  .badge{display:inline-block;font-size:11.5px;padding:2px 10px;border-radius:999px;border:1px solid var(--line)}
+  .badge.off{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.32);color:#ffc9c9}
+  .badge.on{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.32);color:#b8f5dc}
+
+  footer{margin-top:28px;text-align:center;color:#6c6c86;font-size:12.5px;line-height:1.9}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header>
-    <h1 class="logo">KATY</h1>
-    <p class="tag">فيديو شورت يومي — صور متحركة + صوت + ترجمة = MP4</p>
-    <div class="pill"><span class="dot" id="hdr-dot"></span> <span id="hdr-state">التشغيل التلقائي مقفول</span></div>
+    <h1 class="logo">كاتي</h1>
+    <p class="tag">اكتب فكرتك بس — والنظام يعملك قصة مترابطة وفيديو جاهز تلقائياً</p>
+    <div class="pill"><span class="dot"></span> <span>صور مجانية · صوت بنت مصرية طبيعي · بدون مفتاح إضافي</span></div>
   </header>
 
-  <div class="btns">
-    <button class="btn dialogue" data-panel="p-dialogue" aria-expanded="false">
-      <span class="ico">💬</span>
-      <span class="lbl">وضع الحوار<span class="sub">اتنين بيتكلموا · ألغاز وحكايات ونصائح</span></span>
-      <span class="arrow">‹</span>
-    </button>
-    <button class="btn cinema" data-panel="p-cinema" aria-expanded="false">
-      <span class="ico">🌫️</span>
-      <span class="lbl">الوضع السينمائي<span class="sub">راوي واحد · قصص غامضة وملفات سرية</span></span>
-      <span class="arrow">‹</span>
-    </button>
-    <button class="btn steps" data-panel="p-steps" aria-expanded="false">
-      <span class="ico">🧭</span>
-      <span class="lbl">الخطوات الست<span class="sub">من الفكرة إلى النشر</span></span>
-      <span class="arrow">‹</span>
-    </button>
-  </div>
+  <section class="card">
+    <h2>ابدأ فيديو جديد</h2>
+    <p class="lead">النظام بيكتب قصة احترافية مترابطة من الفكرة بدون تكرار أو حشو، ويظبط المشاهد والصوت على المدة اللي تختارها.</p>
 
-  <section class="ctrl" id="ctrl">
-    <div class="ctrl-head">
-      <h3>تشغيل السيستم</h3>
-      <span class="state-pill off" id="state-pill"><span class="sdot"></span><span id="state-text">متوقف</span></span>
-    </div>
-    <div class="ctrl-row">
-      <button class="ctrl-btn start" id="btn-start" type="button">▶ Start</button>
-      <button class="ctrl-btn stop" id="btn-stop" type="button">■ Stop</button>
-      <button class="ctrl-btn ghost" id="btn-settings" type="button">⚙ الإعدادات</button>
-    </div>
-    <div class="export-row">
-      <button class="ctrl-btn start" id="btn-build-now" type="button">⚡ إنشاء الفيديو الآن</button>
-      <button id="btn-drive" type="button">☁ تصدير إلى Drive</button>
-    </div>
-    <p class="ctrl-note" id="ctrl-note">التشغيل التلقائي <b>مقفول افتراضيًا</b>. اضغط Start لتفعيله، وحدّد وقت التشغيل بتوقيت القاهرة من الإعدادات. أي فيديو ينتجه السيستم يتحفظ تلقائيًا في Drive في مجلد <b>KATY</b>.</p>
+    <label class="lbl" for="set-idea">فكرة الفيديو</label>
+    <textarea id="set-idea" class="fld" placeholder="مثال: راجل كل يوم بالليل موبايله بيرن من نفس رقمه، والصوت بيحذّره من حاجة هتحصل بكرة..."></textarea>
 
-    <div class="ready" style="margin-top:14px">
-      <div class="ready-head">
-        <div><h3>آخر فيديو تم إنتاجه</h3><div class="tagline" id="last-video-meta">—</div></div>
-        <a class="copy-btn" id="dl-video" href="shorts/katy_short.mp4" download style="text-decoration:none">⬇ تحميل</a>
+    <div class="grid2">
+      <div>
+        <label class="lbl" for="set-duration">مدة الفيديو</label>
+        <select id="set-duration" class="fld">
+          <option value="30">30 ثانية (طولي)</option>
+          <option value="50" selected>50 ثانية (طولي)</option>
+          <option value="60">دقيقة (طولي)</option>
+          <option value="90">دقيقة ونصف (عرضي)</option>
+          <option value="120">دقيقتين (عرضي)</option>
+          <option value="180">3 دقايق (عرضي)</option>
+          <option value="240">4 دقايق (عرضي)</option>
+        </select>
       </div>
-      <div class="video-box" id="video-box" style="display:none">
-        <video id="last-video" controls playsinline preload="metadata" src="shorts/katy_short.mp4"></video>
+      <div>
+        <label class="lbl" for="set-lang">لغة الفيديو</label>
+        <select id="set-lang" class="fld">
+          <option value="ar" selected>عربي (عامية مصرية)</option>
+          <option value="en">إنجليزي</option>
+        </select>
       </div>
-      <div class="log-box" id="last-run">سجل آخر تشغيل: —</div>
     </div>
+    <div class="hint" id="dur-info">≈ 6 مشاهد · مقاس طولي مناسب للشورتس</div>
+
+    <button class="run-btn" id="btn-run-now" type="button">▶ تشغيل الآن</button>
+    <div class="status" id="run-status"></div>
   </section>
 
-  <section class="panel" id="p-settings">
-    <h2>⚙ إعدادات السيستم</h2>
-    <p class="lead">كل حاجة قابلة للتغيير في السيستم من هنا — الفكرة، السكريبت، المشاهد، الصور، المدة، اللغة، الصوت، الجدولة، وKIE.</p>
-
-    <div class="rows">
-      <div class="row"><span class="k">اللغة</span><span class="v">
-        <select id="set-lang" class="fld sm">
-          <option value="ar">عربي (افتراضي)</option>
-          <option value="en">English</option>
-        </select>
-        <div class="lbl-sm" style="margin-top:4px">تتغير معها لغة السكريبت والصوت والترجمة والعنوان والوصف والهاشتاجات. واجهة النظام تفضل عربي دائمًا.</div>
-      </span></div>
-      <div class="row"><span class="k">الوضع</span><span class="v">
-        <select id="set-mode" class="fld sm">
-          <option value="cinematic">سينمائي (راوي واحد)</option>
-          <option value="dialogue">حوار (صوتان)</option>
-        </select>
-      </span></div>
-      <div class="row"><span class="k">مدة الفيديو</span><span class="v">
-        <select id="set-duration" class="fld sm">
-          <option value="30">30 ثانية</option>
-          <option value="50">50 ثانية</option>
-          <option value="60">دقيقة</option>
-          <option value="90">دقيقة ونصف</option>
-          <option value="120">دقيقتان</option>
-          <option value="180">3 دقائق</option>
-          <option value="240">4 دقائق</option>
-        </select>
-        <div class="lbl-sm" id="dur-info" style="margin-top:4px"></div>
-      </span></div>
-      <div class="row"><span class="k">الصوت</span><span class="v">
-        <select id="set-voice" class="fld sm">
-          <option value="ar-EG-SalmaNeural">سلمى (مصرية)</option>
-          <option value="ar-EG-ShakirNeural">شاكر (مصري)</option>
-          <option value="ar-SA-ZariyahNeural">زارية (سعودية)</option>
-          <option value="ar-SA-HamedNeural">حامد (سعودي)</option>
-          <option value="en-US-AriaNeural">Aria (English)</option>
-          <option value="en-US-GuyNeural">Guy (English)</option>
-        </select>
-      </span></div>
-      <div class="row"><span class="k">سرعة الصوت</span><span class="v">
-        <input id="set-rate" class="fld sm" type="text" value="-8%" style="width:90px">
-      </span></div>
-      <div class="row"><span class="k">وقت التشغيل</span><span class="v">
-        <input id="set-time" class="fld sm" type="time" value="08:00">
-        <span style="font-size:12px;color:var(--dim)"> بتوقيت القاهرة</span>
-      </span></div>
+  <section class="card">
+    <div class="head-row">
+      <div>
+        <h3>آخر فيديو جاهز</h3>
+        <div class="meta-line" id="last-video-meta">جاري التحميل...</div>
+      </div>
+      <a class="sec-btn accent" id="dl-video" href="shorts/katy_short.mp4" download style="flex:0 0 auto">⬇ تحميل</a>
     </div>
-
-    <div class="ready" style="margin-top:16px">
-      <div class="ready-head">
-        <div><h3>الفكرة</h3><div class="tagline">اكتب الفكرة بالعربي — لو اخترت الإنجليزية النظام يحوّلها</div></div>
-      </div>
-      <textarea id="set-idea" class="fld" rows="3"></textarea>
-      <label class="lbl-sm" style="margin-top:8px">شكل الشخصية (ثابت في كل المشاهد)</label>
-      <input id="set-character" class="fld" type="text" placeholder="مثال: شاب مصري في أواخر العشرينات، شعر أسود قصير، قميص أبيض">
-      <div class="export-row" style="margin-top:10px">
-        <button class="ctrl-btn start" id="btn-make-script" type="button">✍ اعمل السكريبت من الفكرة</button>
-      </div>
-      <div class="lbl-sm" id="script-gen-note" style="margin-top:8px"></div>
+    <div class="video-box" id="video-box" style="display:none">
+      <video id="last-video" controls playsinline preload="metadata" src="shorts/katy_short.mp4"></video>
     </div>
-
-    <div class="ready" style="margin-top:14px">
-      <div class="ready-head">
-        <div><h3>السكريبت</h3><div class="tagline" id="script-hint">كل سطر = مشهد واحد</div></div>
-      </div>
-      <textarea id="set-script" class="fld" rows="8"></textarea>
-      <div class="lbl-sm" style="margin-top:6px">لو كتبت السكريبت بنفسك، النظام يستخدمه كما هو دون تغيير.</div>
+    <div class="row-actions">
+      <button class="sec-btn" id="btn-refresh-video" type="button">↻ تحديث الفيديو</button>
+      <a class="sec-btn" href="https://drive.google.com/drive/folders/12ggP8vGLhlDOQ1XG0oeKCu0p7xHDIG0p" target="_blank" rel="noopener">☁ فتح مجلد جوجل درايف</a>
     </div>
-
-    <div class="ready" style="margin-top:14px">
-      <div class="ready-head">
-        <div><h3>المشاهد والصور</h3><div class="tagline">لكل مشهد: النص + وصف الصورة أو رابط صورة مخصصة</div></div>
-        <button class="copy-btn" id="btn-add-scene" type="button">＋ مشهد</button>
-      </div>
-      <div id="set-scenes" class="rows"></div>
-    </div>
-
-    <div class="ready" style="margin-top:14px">
-      <div class="ready-head">
-        <div><h3>العنوان والوصف والهاشتاجات</h3><div class="tagline">تتغير تلقائيًا حسب اللغة المختارة</div></div>
-      </div>
-      <label class="lbl-sm">العنوان</label>
-      <input id="set-title" class="fld" type="text">
-      <label class="lbl-sm" style="margin-top:8px">الوصف</label>
-      <textarea id="set-desc" class="fld" rows="2"></textarea>
-      <label class="lbl-sm" style="margin-top:8px">الهاشتاجات</label>
-      <input id="set-tags" class="fld" type="text">
-    </div>
-
-    <div class="ready" style="margin-top:14px">
-      <div class="ready-head">
-        <div><h3>🔑 GitHub Token</h3><div class="tagline">يتحفظ في المتصفح فقط — مش بيتبعت لأي مكان غير GitHub</div></div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <input id="set-token" class="fld" type="password" autocomplete="off" placeholder="الصق التوكن هنا" style="flex:1 1 120px;letter-spacing:4px">
-        <button class="ctrl-btn start" id="btn-save-token" type="button" style="flex:0 0 auto">حفظ التوكن</button>
-        <button class="ctrl-btn ghost" id="btn-test-token" type="button" style="flex:0 0 auto;font-size:12.5px;padding:10px 12px">اختبار</button>
-        <button class="ctrl-btn ghost" id="btn-clear-token" type="button" style="flex:0 0 auto;font-size:12.5px;padding:10px 12px">مسح التوكن</button>
-      </div>
-      <p class="ctrl-note" id="token-note" style="margin-top:8px"></p>
-    </div>
-
-    <div class="ready" style="margin-top:14px">
-      <div class="ready-head">
-        <div><h3>🎬 KIE (اختياري)</h3><div class="tagline">مقفول افتراضيًا — النظام يعمل بالكامل بدونه</div></div>
-        <span class="badge off" id="kie-badge">مقفول</span>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <input id="set-kie-key" class="fld" type="password" autocomplete="off" placeholder="مفتاح KIE (اختياري)" style="flex:1 1 120px;letter-spacing:4px">
-        <button class="ctrl-btn start" id="btn-save-kie" type="button" style="flex:0 0 auto">حفظ المفتاح</button>
-        <button class="ctrl-btn ghost" id="btn-test-kie" type="button" style="flex:0 0 auto;font-size:12.5px;padding:10px 12px">اختبار</button>
-        <button class="ctrl-btn ghost" id="btn-clear-kie" type="button" style="flex:0 0 auto;font-size:12.5px;padding:10px 12px">مسح</button>
-      </div>
-      <p class="ctrl-note" id="kie-note" style="margin-top:8px"></p>
-
-      <label class="chk" style="margin-top:10px"><input type="checkbox" id="set-kie-enabled"> تفعيل وضع KIE (تحسين مشاهد مختارة فقط)</label>
-      <div class="grid2" style="margin-top:10px">
-        <div>
-          <label class="lbl-sm">أداة KIE (الأرخص فقط)</label>
-          <select id="set-kie-tool" class="fld sm" style="width:100%">
-            <option value="seedance-2-mini">Seedance 2.0 Mini</option>
-            <option value="wan-3-0">Wan 3.0</option>
-            <option value="kling-3-0">Kling 3.0</option>
-            <option value="veo-3-1-lite">Veo 3.1 Lite</option>
-          </select>
-        </div>
-        <div>
-          <label class="lbl-sm">الجودة</label>
-          <select id="set-kie-quality" class="fld sm" style="width:100%">
-            <option value="480p">480p</option>
-            <option value="720p">720p</option>
-            <option value="1080p">1080p</option>
-          </select>
-        </div>
-        <div>
-          <label class="lbl-sm">عدد المشاهد بـKIE</label>
-          <input id="set-kie-scenes" class="fld sm" type="number" min="0" max="20" value="0" style="width:100%">
-        </div>
-        <div>
-          <label class="lbl-sm">سقف الصرف (كريديت)</label>
-          <input id="set-kie-cap" class="fld sm" type="number" min="0" step="1" value="0" style="width:100%">
-        </div>
-      </div>
-      <div class="log-box" id="kie-cost">التكلفة التقديرية: —</div>
-      <label class="chk" style="margin-top:10px"><input type="checkbox" id="set-kie-approve"> أوافق على تكلفة KIE وأسمح بالصرف</label>
-      <div class="lbl-sm" style="margin-top:6px">لا يبدأ أي صرف إلا بعد الموافقة. لو الرصيد مش كفاية، النظام يكمل بالصور المتحركة المجانية ولا يتوقف.</div>
-    </div>
-
-    <div class="export-row" style="margin-top:16px">
-      <button class="ctrl-btn start" id="btn-save-settings" type="button">💾 حفظ الإعدادات</button>
-      <button class="ctrl-btn ghost" id="btn-reset-settings" type="button">↺ استرجاع الافتراضي</button>
-    </div>
-    <p class="ctrl-note" id="set-note">الإعدادات بتتحفظ في المتصفح. عشان السيستم يقرأها في البناء التلقائي، اضغط «إنشاء الفيديو الآن» — بيرفع config.json ويشغّل الـ workflow.</p>
-    <div class="export-row">
-      <button class="ctrl-btn ghost" id="btn-copy-config" type="button">📋 نسخ config.json</button>
-      <a id="lnk-config" href="config.json" target="_blank" rel="noopener">📄 فتح config.json</a>
-    </div>
+    <div class="meta-line" id="last-run" style="margin-top:10px">حالة آخر تشغيل: —</div>
   </section>
 
-  <section class="panel" id="p-dialogue">
-    <h2>وضع الحوار</h2>
-    <p class="lead">اتنين بيتكلموا: واحدة تسأل وواحدة تجيب. سريع وملوّن.</p>
-    <div class="meta">
-      <span class="chip hot">حوار صوتين</span>
-      <span class="chip">كرتون ملوّن</span>
-      <span class="chip">إيقاع سريع</span>
-    </div>
-    <div class="rows">
-      <div class="row"><span class="k">الشكل</span><span class="v">صور متحركة + صوت + ترجمة = <b>MP4</b></span></div>
-      <div class="row"><span class="k">المحتوى</span><span class="v">ألغاز · حكايات · نصائح</span></div>
-      <div class="row"><span class="k">الأدوار</span><span class="v">سؤال من الأولى، وجواب من الثانية — تبادل واضح</span></div>
-    </div>
-  </section>
+  <button class="toggle-btn" id="btn-toggle-adv" type="button" aria-expanded="false">
+    <span>⚙ إعدادات إضافية (مفتاح الحفظ التلقائي والصوت والخيار الإضافي)</span>
+    <span id="adv-arrow">‹</span>
+  </button>
 
-  <section class="panel" id="p-cinema">
-    <h2>الوضع السينمائي</h2>
-    <p class="lead">راوي واحد يحكي بغموض — لا يقرأ فقط، بل يمثّل بالصوت.</p>
-    <div class="meta">
-      <span class="chip cool">راوي واحد</span>
-      <span class="chip">مظلم وضبابي</span>
-      <span class="chip">سينمائي</span>
-    </div>
-    <div class="rows">
-      <div class="row"><span class="k">الصوت</span><span class="v">هادئ وغامض في البداية، ثم <b>أقوى</b> عند الجزء المرعب</span></div>
-      <div class="row"><span class="k">المحتوى</span><span class="v">قصص غامضة · ملفات سرية</span></div>
-      <div class="row"><span class="k">KIE</span><span class="v">اختياري — تحسين مشاهد مختارة فقط، ومقفول افتراضيًا</span></div>
-    </div>
-  </section>
+  <section class="card panel" id="p-adv">
+    <label class="lbl" for="set-mode">أسلوب الحكاية</label>
+    <select id="set-mode" class="fld">
+      <option value="cinematic" selected>حكاية سينمائية (راوية واحدة)</option>
+      <option value="dialogue">أسلوب حوار سريع</option>
+    </select>
 
-  <section class="panel" id="p-steps">
-    <h2>الخطوات الست</h2>
-    <p class="lead">نفس الترتيب كل يوم — لا خطوة تُقفز.</p>
-    <div class="steps">
-      <div class="step"><span class="num">١</span><span class="t"><b>الفكرة</b><span>لغز أو حكاية أو قصة غامضة</span></span></div>
-      <div class="step"><span class="num">٢</span><span class="t"><b>السكريبت</b><span>يُكتب من الفكرة ويناسب المدة واللغة والوضع</span></span></div>
-      <div class="step"><span class="num">٣</span><span class="t"><b>المراجعة</b><span>تعدّل قبل إنشاء الفيديو — لا يبدأ إلا بموافقتك</span></span></div>
-      <div class="step"><span class="num">٤</span><span class="t"><b>الصوت والصور</b><span>صور متحركة مجانية + صوت + ترجمة</span></span></div>
-      <div class="step"><span class="num">٥</span><span class="t"><b>العنوان والوصف والهاشتاجات</b><span>جاهزة قبل الرفع</span></span></div>
-      <div class="step"><span class="num">٦</span><span class="t"><b>الرفع والجدولة</b><span>حفظ تلقائي في Drive (مجلد KATY)</span></span></div>
+    <label class="lbl" for="set-voice">صوت الراوي</label>
+    <select id="set-voice" class="fld">
+      <option value="ar-EG-SalmaNeural" selected>سلمى (بنت مصرية — طبيعي)</option>
+      <option value="ar-EG-ShakirNeural">شاكر (مصري)</option>
+      <option value="ar-SA-ZariyahNeural">زارية (سعودية)</option>
+      <option value="ar-SA-HamedNeural">حامد (سعودي)</option>
+      <option value="en-US-AriaNeural">أريا (بنت — إنجليزي)</option>
+      <option value="en-US-GuyNeural">جاي (رجل — إنجليزي)</option>
+    </select>
+    <div class="hint">الافتراضي سرعة طبيعية عشان الصوت يطلع بشري ومش روبوتي.</div>
+
+    <label class="lbl" for="set-character">شكل البطل في الصور (اختياري)</label>
+    <input id="set-character" class="fld" type="text" placeholder="اتركه فاضي والنظام يختاره تلقائياً من الفكرة">
+
+    <hr style="border:none;border-top:1px solid var(--line);margin:20px 0">
+
+    <label class="lbl" for="set-token">مفتاح جيت هب (مطلوب مرة واحدة لتشغيل الزر من الصفحة)</label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="set-token" class="fld" type="password" autocomplete="off" placeholder="الصق المفتاح هنا" style="flex:1 1 180px">
+      <button class="sec-btn accent" id="btn-save-token" type="button" style="flex:0 0 auto">حفظ</button>
+      <button class="sec-btn" id="btn-clear-token" type="button" style="flex:0 0 auto">مسح</button>
     </div>
-    <div class="note"><b>القاعدة:</b> KIE اختياري ومقفول افتراضيًا. النظام يعمل بالكامل بدونه: صور متحركة + صوت + ترجمة = فيديو MP4، والصور مجانية تمامًا.</div>
+    <div class="hint" id="token-note"></div>
+
+    <hr style="border:none;border-top:1px solid var(--line);margin:20px 0">
+
+    <div class="head-row">
+      <h3>تحسين الفيديو بخدمة كاي (اختياري تماماً)</h3>
+      <span class="badge off" id="kie-badge">مقفول</span>
+    </div>
+    <div class="hint">النظام شغال 100% ومجاني تماماً من غيرها. لو فعّلتها ومافيش رصيد، النظام بيكمّل بالصور المجانية لوحده.</div>
+    <label class="chk"><input type="checkbox" id="set-kie-enabled"> تفعيل خدمة كاي (اختياري)</label>
+    <div class="grid2" style="margin-top:8px">
+      <div>
+        <label class="lbl" for="set-kie-scenes">عدد المشاهد</label>
+        <input id="set-kie-scenes" class="fld" type="number" min="0" max="15" value="0">
+      </div>
+      <div>
+        <label class="lbl" for="set-kie-cap">سقف الصرف</label>
+        <input id="set-kie-cap" class="fld" type="number" min="0" step="1" value="0">
+      </div>
+    </div>
+    <label class="chk"><input type="checkbox" id="set-kie-approve"> أوافق على التكلفة عند التفعيل</label>
   </section>
 
   <footer>
-    KATY <span class="sep">|</span> صور متحركة + صوت + ترجمة = MP4
-    <br>بدون كاميرا · بدون تصوير · بدون علامة مائية
+    نظام كاتي — قصة مترابطة + صور مجانية + صوت بنت مصرية طبيعي = فيديو جاهز
   </footer>
 </div>
 
 <script>
 (function () {
-  var buttons = document.querySelectorAll('.btn[data-panel]');
-  var panels  = document.querySelectorAll('.panel');
-  function closeAll(except) {
-    panels.forEach(function (p) { if (p !== except) p.classList.remove('open'); });
-    buttons.forEach(function (b) { if (b.dataset.panel !== (except && except.id)) b.setAttribute('aria-expanded', 'false'); });
-  }
-  buttons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var target = document.getElementById(btn.dataset.panel);
-      if (!target) return;
-      var isOpen = target.classList.contains('open');
-      closeAll(null);
-      if (!isOpen) {
-        target.classList.add('open');
-        btn.setAttribute('aria-expanded', 'true');
-        setTimeout(function () { target.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
-      }
-    });
-  });
-})();
-
-/* ================= KATY app ================= */
-(function () {
   var REPO_OWNER = 'adelw4a300-create';
   var REPO_NAME = 'KATY';
   var WORKFLOW_FILE = 'katy-short.yml';
   var DRIVE_FOLDER = '12ggP8vGLhlDOQ1XG0oeKCu0p7xHDIG0p';
-  var CFG_KEY = 'katy_config_v1';
-  var STATE_KEY = 'katy_system_state';
   var TOKEN_KEY = 'katy_github_token';
-  var KIE_KEY = 'katy_kie_key';
-  var KIE_TASKS_KEY = 'katy_kie_tasks';
-  var APPROVED_KEY = 'katy_script_approved';
+  var CFG_KEY = 'katy_config_v2';
 
   var $ = function (id) { return document.getElementById(id); };
-
-  var DEFAULT = {
-    enabled: false, schedule_time: '08:00', timezone: 'Africa/Cairo',
-    mode: 'cinematic', language: 'ar', duration_sec: 50,
-    voice: 'ar-EG-SalmaNeural', voice_rate: '-8%',
-    title: 'KATY', intro_sub: '', outro_sub: '',
-    idea: '', script: '', scenes: [],
-    description: '', hashtags: '',
-    kie: { enabled: false, tool: 'seedance-2-mini', quality: '720p', max_scenes: 0, credit_cap: 0, approved: false },
-    drive_folder_id: DRIVE_FOLDER
-  };
-
-  var KIE_TOOLS = {
-    'seedance-2-mini': { label: 'Seedance 2.0 Mini', per_sec: { '480p': 3.8, '720p': 8.2 } },
-    'wan-3-0': { label: 'Wan 3.0', per_sec: { '480p': 8, '720p': 16, '1080p': 32 } },
-    'kling-3-0': { label: 'Kling 3.0', per_sec: { '720p': 15.1 } },
-    'veo-3-1-lite': { label: 'Veo 3.1 Lite', per_video: { '720p': 30, '1080p': 35 } }
-  };
-
-  var state = { cfg: null, approved: false };
-
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
-  function nowStr() {
-    var d = new Date();
-    function p(n) { return (n < 10 ? '0' : '') + n; }
-    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
-  }
   function getLS(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function setLS(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function delLS(k) { try { localStorage.removeItem(k); } catch (e) {} }
 
-  /* ---------- duration helpers ---------- */
-  function wordsForDuration(sec) {
-    var n = scenesForDuration(sec);
-    var gaps = Math.max(0, n - 1) * 0.35;
-    var speech = Math.max(5, sec - 4.8 - gaps);
-    return Math.max(8, Math.round(speech * 2.2));
+  function setStatus(msg, cls) {
+    var el = $('run-status');
+    el.textContent = msg;
+    el.className = 'status show' + (cls ? ' ' + cls : '');
   }
-  function scenesForDuration(sec) { return Math.max(3, Math.min(24, Math.round(sec / 9))); }
-  function aspectForDuration(sec) { return sec <= 60 ? '9:16' : '16:9'; }
+
   function updateDurInfo() {
     var sec = parseInt($('set-duration').value, 10) || 50;
-    $('dur-info').textContent = '≈ ' + wordsForDuration(sec) + ' كلمة · ' + scenesForDuration(sec) + ' مشهد · المقاس ' + aspectForDuration(sec) + (sec <= 60 ? ' طولي' : ' عرضي');
-    $('script-hint').textContent = 'كل سطر = مشهد واحد · المدة المختارة ' + sec + ' ثانية ≈ ' + wordsForDuration(sec) + ' كلمة';
-    updateKieCost();
+    var scenes = Math.max(3, Math.min(18, Math.round(sec / 8.5)));
+    var shape = sec <= 60 ? 'طولي (مناسب للشورتس والريلز)' : 'عرضي (مناسب لليوتيوب العادي)';
+    $('dur-info').textContent = '≈ ' + scenes + ' مشاهد مترابطة · المقاس ' + shape;
   }
 
-  /* ---------- scenes editor ---------- */
-  function sceneRow(sc) {
-    var d = document.createElement('div');
-    d.className = 'row';
-    d.style.flexDirection = 'column';
-    d.style.gap = '8px';
-    d.innerHTML =
-      '<div style="display:flex;gap:8px;align-items:center;width:100%">' +
-        '<span class="k" style="min-width:auto">نص المشهد</span>' +
-        '<button type="button" class="copy-btn" data-del style="margin-inline-start:auto">✕</button>' +
-      '</div>' +
-      '<textarea data-f="text" class="fld" rows="2"></textarea>' +
-      '<input data-f="image_prompt" class="fld" type="text" placeholder="وصف الصورة (إنجليزي)">' +
-      '<input data-f="image_url" class="fld" type="text" placeholder="أو رابط صورة مخصصة (اختياري)">';
-    d.querySelector('[data-f="text"]').value = sc.text || '';
-    d.querySelector('[data-f="image_prompt"]').value = sc.image_prompt || '';
-    d.querySelector('[data-f="image_url"]').value = sc.image_url || '';
-    d.querySelector('[data-del]').addEventListener('click', function () { d.remove(); });
-    return d;
-  }
-  function renderScenes(list) {
-    var box = $('set-scenes');
-    box.innerHTML = '';
-    (list || []).forEach(function (sc) { box.appendChild(sceneRow(sc)); });
-  }
-  function collectScenes() {
-    var out = [];
-    $('set-scenes').querySelectorAll('.row').forEach(function (r) {
-      var t = r.querySelector('[data-f="text"]').value.trim();
-      if (!t) return;
-      out.push({
-        text: t,
-        image_prompt: r.querySelector('[data-f="image_prompt"]').value.trim(),
-        image_url: r.querySelector('[data-f="image_url"]').value.trim()
-      });
-    });
-    return out;
+  function syncVoiceWithLang() {
+    var lang = $('set-lang').value;
+    var v = $('set-voice').value;
+    if (lang === 'en' && v.indexOf('ar-') === 0) $('set-voice').value = 'en-US-AriaNeural';
+    if (lang === 'ar' && v.indexOf('en-') === 0) $('set-voice').value = 'ar-EG-SalmaNeural';
   }
 
-  /* ---------- collect / fill ---------- */
-  function collect() {
+  function updateKieBadge() {
+    var on = $('set-kie-enabled').checked;
+    var b = $('kie-badge');
+    b.textContent = on ? 'مفعّل' : 'مقفول';
+    b.className = 'badge ' + (on ? 'on' : 'off');
+  }
+
+  function showTokenState() {
+    var t = (getLS(TOKEN_KEY) || '').trim();
+    var el = $('set-token');
+    if (t) {
+      el.value = '';
+      el.placeholder = 'محفوظ في المتصفح';
+      $('token-note').textContent = '✅ مفتاح جيت هب محفوظ وجاهز للتشغيل المباشر.';
+    } else {
+      el.placeholder = 'الصق المفتاح هنا';
+      $('token-note').textContent = 'لسه مفيش مفتاح محفوظ. احفظه مرة واحدة عشان زر «تشغيل الآن» يشتغل فوراً.';
+    }
+  }
+
+  function collectConfig() {
     var lang = $('set-lang').value;
     var sec = parseInt($('set-duration').value, 10) || 50;
-    var scriptTxt = $('set-script').value.trim();
-    var scenes = collectScenes();
-    // if the user wrote the script by hand, split it line-by-line exactly as written
-    if (scriptTxt) {
-      var lines = scriptTxt.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
-      var joined = scenes.map(function (s) { return s.text; }).join('\n');
-      if (joined !== lines.join('\n')) {
-        scenes = lines.map(function (l, i) {
-          var old = scenes[i] || {};
-          return { text: l, image_prompt: old.image_prompt || '', image_url: old.image_url || '' };
-        });
-      }
-    }
+    var voice = $('set-voice').value;
+    if (lang === 'en' && voice.indexOf('ar-') === 0) voice = 'en-US-AriaNeural';
+    if (lang === 'ar' && voice.indexOf('en-') === 0) voice = 'ar-EG-SalmaNeural';
+
     return {
-      enabled: state.cfg && state.cfg.enabled ? true : false,
-      schedule_time: $('set-time').value || '08:00',
+      enabled: false,
+      schedule_time: '08:00',
       timezone: 'Africa/Cairo',
       mode: $('set-mode').value,
       language: lang,
       duration_sec: sec,
-      voice: $('set-voice').value,
-      voice_rate: $('set-rate').value || '-8%',
-      title: $('set-title').value.trim() || 'KATY',
-      intro_sub: state.cfg && state.cfg.intro_sub ? state.cfg.intro_sub : (lang === 'en' ? 'Short story' : 'قصة قصيرة'),
-      outro_sub: state.cfg && state.cfg.outro_sub ? state.cfg.outro_sub : (lang === 'en' ? 'One video every day' : 'فيديو واحد كل يوم'),
+      voice: voice,
+      voice_rate: '+0%',
+      auto_generate: true,
+      title: lang === 'en' ? 'KATY' : 'كاتي',
+      intro_sub: lang === 'en' ? ('Short story · ' + sec + 's') : ('قصة قصيرة · ' + sec + ' ثانية'),
+      outro_sub: lang === 'en' ? 'One story every day' : 'فيديو جديد كل يوم',
       idea: $('set-idea').value.trim(),
       character: $('set-character').value.trim(),
-      script: $('set-script').value.trim(),
-      scenes: collectScenes(),
-      description: $('set-desc').value.trim(),
-      hashtags: $('set-tags').value.trim(),
+      script: '',
+      scenes: [],
+      description: '',
+      hashtags: lang === 'en' ? '#story #mystery #shorts #KATY' : '#قصة #غموض #شورت #KATY',
       kie: {
         enabled: $('set-kie-enabled').checked,
-        tool: $('set-kie-tool').value,
-        quality: $('set-kie-quality').value,
+        tool: 'seedance-2-mini',
+        quality: '720p',
         max_scenes: parseInt($('set-kie-scenes').value, 10) || 0,
         credit_cap: parseFloat($('set-kie-cap').value) || 0,
         approved: $('set-kie-approve').checked
@@ -555,407 +334,55 @@
     };
   }
 
-  function fill(cfg) {
-    cfg = Object.assign({}, DEFAULT, cfg || {});
-    state.cfg = cfg;
-    $('set-lang').value = cfg.language || 'ar';
-    $('set-mode').value = cfg.mode || 'cinematic';
-    $('set-duration').value = String(cfg.duration_sec || 50);
-    $('set-voice').value = cfg.voice || 'ar-EG-SalmaNeural';
-    $('set-rate').value = cfg.voice_rate || '-8%';
-    $('set-time').value = cfg.schedule_time || '08:00';
-    $('set-idea').value = cfg.idea || '';
-    $('set-character').value = cfg.character || '';
-    $('set-script').value = cfg.script || '';
-    $('set-title').value = cfg.title || 'KATY';
-    $('set-desc').value = cfg.description || '';
-    $('set-tags').value = cfg.hashtags || '';
-    var k = cfg.kie || {};
-    $('set-kie-enabled').checked = !!k.enabled;
-    $('set-kie-tool').value = k.tool || 'seedance-2-mini';
-    $('set-kie-quality').value = k.quality || '720p';
-    $('set-kie-scenes').value = k.max_scenes || 0;
-    $('set-kie-cap').value = k.credit_cap || 0;
-    $('set-kie-approve').checked = !!k.approved;
-    renderScenes(cfg.scenes || []);
+  function loadInitial() {
+    try {
+      var saved = JSON.parse(getLS(CFG_KEY) || 'null');
+      if (saved) {
+        $('set-idea').value = saved.idea || '';
+        $('set-duration').value = String(saved.duration_sec || 50);
+        $('set-lang').value = saved.language || 'ar';
+        $('set-mode').value = saved.mode || 'cinematic';
+        $('set-voice').value = saved.voice || 'ar-EG-SalmaNeural';
+        $('set-character').value = saved.character || '';
+        var k = saved.kie || {};
+        $('set-kie-enabled').checked = !!k.enabled;
+        $('set-kie-scenes').value = k.max_scenes || 0;
+        $('set-kie-cap').value = k.credit_cap || 0;
+        $('set-kie-approve').checked = !!k.approved;
+      }
+    } catch (e) {}
+    syncVoiceWithLang();
     updateDurInfo();
     updateKieBadge();
+    showTokenState();
   }
 
-  function loadConfig() {
-    var saved = null;
-    try { saved = JSON.parse(getLS(CFG_KEY) || 'null'); } catch (e) {}
-    if (saved) { fill(saved); return; }
-    fetch('config.json', { cache: 'no-store' })
-      .then(function (r) { return r.json(); })
-      .then(function (c) { fill(c); })
-      .catch(function () { fill(DEFAULT); });
-  }
-
-  /* ---------- system state (Start / Stop) ---------- */
-  var pill = $('state-pill'), txt = $('state-text'), bStart = $('btn-start'), bStop = $('btn-stop');
-  function renderState(on) {
-    pill.classList.toggle('on', on);
-    pill.classList.toggle('off', !on);
-    txt.textContent = on ? 'شغّال' : 'متوقف';
-    bStart.disabled = on;
-    bStop.disabled = !on;
-    $('hdr-dot').classList.toggle('on', on);
-    $('hdr-state').textContent = on ? 'التشغيل التلقائي شغّال' : 'التشغيل التلقائي مقفول';
-    if (state.cfg) state.cfg.enabled = on;
-  }
-  renderState(getLS(STATE_KEY) === 'on');
-  bStart.addEventListener('click', function () {
-    setLS(STATE_KEY, 'on');
-    renderState(true);
-    $('ctrl-note').innerHTML = 'السيستم <b>شغّال</b> — البناء التلقائي هيشتغل الساعة ' + esc($('set-time').value || '08:00') + ' بتوقيت القاهرة، وأي فيديو جديد بيتحفظ تلقائيًا في Drive في مجلد <b>KATY</b>.';
-  });
-  bStop.addEventListener('click', function () {
-    setLS(STATE_KEY, 'off');
-    renderState(false);
-    $('ctrl-note').innerHTML = 'السيستم <b>متوقف</b> — البناء التلقائي متوقّف لحد ما تضغط Start تاني.';
-  });
-
-  /* ---------- last video + last run ---------- */
   function loadLastVideo() {
-    fetch('shorts/meta.json', { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('no meta'); return r.json(); })
+    fetch('shorts/meta.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('none'); return r.json(); })
       .then(function (m) {
-        $('last-video-meta').textContent = (m.title || 'KATY') + ' · ' + (m.duration_sec || '?') + ' ثانية · ' + (m.width || '?') + '×' + (m.height || '?') + ' · ' + (m.built_at || '');
+        $('last-video-meta').textContent =
+          (m.title || 'فيديو كاتي') + ' · ' + (m.duration_sec || '?') + ' ثانية · ' +
+          (m.width || '?') + '×' + (m.height || '?');
         $('video-box').style.display = 'block';
-        var v = $('last-video');
-        v.src = 'shorts/katy_short.mp4?t=' + Date.now();
-        $('dl-video').href = 'shorts/katy_short.mp4';
+        $('last-video').src = 'shorts/katy_short.mp4?t=' + Date.now();
+        $('dl-video').href = 'shorts/katy_short.mp4?t=' + Date.now();
       })
-      .catch(function () { $('last-video-meta').textContent = 'لسه مفيش فيديو متولّد.'; });
-    fetch('shorts/last_run.json', { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('no run'); return r.json(); })
+      .catch(function () {
+        $('last-video-meta').textContent = 'لسه مفيش فيديو جديد.';
+      });
+
+    fetch('shorts/last_run.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('none'); return r.json(); })
       .then(function (l) {
-        $('last-run').textContent = 'سجل آخر تشغيل: ' + (l.status === 'success' ? '✅ نجح' : '❌ فشل') + ' · ' + (l.at || '') + (l.error ? '\nالخطأ: ' + l.error : '');
+        var ok = l.status === 'success';
+        $('last-run').textContent = 'حالة آخر تشغيل: ' + (ok ? '✅ نجح' : '❌ حصل خطأ') + (l.at ? ' · ' + l.at : '') + (l.error ? '\n' + l.error : '');
       })
-      .catch(function () { $('last-run').textContent = 'سجل آخر تشغيل: —'; });
+      .catch(function () {
+        $('last-run').textContent = 'حالة آخر تشغيل: —';
+      });
   }
-  loadLastVideo();
 
-  /* ---------- Drive export ---------- */
-  $('btn-drive').addEventListener('click', function () {
-    var b = this, orig = b.innerHTML;
-    b.disabled = true;
-    b.innerHTML = '⏳ جاري التصدير...';
-    window.open('https://drive.google.com/drive/folders/' + DRIVE_FOLDER, '_blank', 'noopener');
-    b.innerHTML = '✅ اتفتح مجلد Drive';
-    setTimeout(function () { b.innerHTML = orig; b.disabled = false; }, 1800);
-  });
-
-  /* ---------- tokens ---------- */
-  function getToken() { return (getLS(TOKEN_KEY) || '').trim(); }
-  function getKieKey() { return (getLS(KIE_KEY) || '').trim(); }
-
-  function showTokenState() {
-    var t = getToken();
-    var el = $('set-token');
-    if (t) {
-      el.value = '';
-      el.placeholder = '•••• (محفوظ)';
-      $('token-note').innerHTML = '✅ التوكن محفوظ في المتصفح.';
-    } else {
-      el.placeholder = 'الصق التوكن هنا';
-      $('token-note').innerHTML = 'مفيش توكن محفوظ.';
-    }
-  }
-  $('btn-save-token').addEventListener('click', function () {
-    var v = ($('set-token').value || '').trim();
-    if (!v) { $('token-note').innerHTML = '⚠️ اكتب التوكن الأول.'; return; }
-    setLS(TOKEN_KEY, v);
-    showTokenState();
-  });
-  $('btn-clear-token').addEventListener('click', function () {
-    delLS(TOKEN_KEY);
-    $('set-token').value = '';
-    showTokenState();
-    $('token-note').innerHTML = '🗑️ اتمسح التوكن.';
-  });
-  $('btn-test-token').addEventListener('click', function () {
-    var t = getToken();
-    if (!t) { $('token-note').innerHTML = '⚠️ مفيش توكن محفوظ.'; return; }
-    $('token-note').innerHTML = '⏳ جاري اختبار التوكن...';
-    fetch('https://api.github.com/user', { headers: { 'Authorization': 'Bearer ' + t, 'Accept': 'application/vnd.github+json' } })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (u) { $('token-note').innerHTML = '✅ التوكن شغّال — الحساب: <b>' + esc(u.login) + '</b>'; })
-      .catch(function (e) { $('token-note').innerHTML = '❌ التوكن مش شغّال: ' + esc(e.message); });
-  });
-  showTokenState();
-
-  function showKieState() {
-    var k = getKieKey();
-    var el = $('set-kie-key');
-    if (k) {
-      el.value = '';
-      el.placeholder = '•••• (محفوظ)';
-      $('kie-note').innerHTML = '✅ مفتاح KIE محفوظ في المتصفح.';
-    } else {
-      el.placeholder = 'مفتاح KIE (اختياري)';
-      $('kie-note').innerHTML = 'مفيش مفتاح KIE — النظام يعمل بالصور المتحركة المجانية.';
-    }
-  }
-  $('btn-save-kie').addEventListener('click', function () {
-    var v = ($('set-kie-key').value || '').trim();
-    if (!v) { $('kie-note').innerHTML = '⚠️ اكتب المفتاح الأول.'; return; }
-    setLS(KIE_KEY, v);
-    showKieState();
-  });
-  $('btn-clear-kie').addEventListener('click', function () {
-    delLS(KIE_KEY);
-    $('set-kie-key').value = '';
-    showKieState();
-  });
-  $('btn-test-kie').addEventListener('click', function () {
-    var k = getKieKey();
-    if (!k) { $('kie-note').innerHTML = '⚠️ مفيش مفتاح KIE محفوظ.'; return; }
-    $('kie-note').innerHTML = '⏳ جاري اختبار المفتاح وعرض الرصيد...';
-    fetch('https://api.kie.ai/api/v1/chat/credit', { headers: { 'Authorization': 'Bearer ' + k } })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (d) {
-        if (d.code !== 200) throw new Error(d.msg || 'code ' + d.code);
-        $('kie-note').innerHTML = '✅ المفتاح شغّال — رصيد KIE: <b>' + esc(d.data) + '</b> كريديت';
-      })
-      .catch(function (e) { $('kie-note').innerHTML = '❌ اختبار KIE فشل: ' + esc(e.message) + ' (لو المتصفح منع الطلب، جرّب من GitHub Actions)'; });
-  });
-  showKieState();
-
-  function updateKieBadge() {
-    var on = $('set-kie-enabled').checked;
-    var b = $('kie-badge');
-    b.textContent = on ? 'مفعّل' : 'مقفول';
-    b.className = 'badge ' + (on ? 'on' : 'off');
-  }
-  function updateKieCost() {
-    var tool = KIE_TOOLS[$('set-kie-tool').value] || KIE_TOOLS['seedance-2-mini'];
-    var q = $('set-kie-quality').value;
-    var n = parseInt($('set-kie-scenes').value, 10) || 0;
-    var sec = parseInt($('set-duration').value, 10) || 50;
-    var clip = Math.max(4, Math.min(8, Math.round(sec / Math.max(1, scenesForDuration(sec)))));
-    var per;
-    if (tool.per_video) per = tool.per_video[q] || tool.per_video['720p'] || 30;
-    else per = (tool.per_sec[q] || tool.per_sec['720p'] || 8) * clip;
-    var total = per * n;
-    var cap = parseFloat($('set-kie-cap').value) || 0;
-    var capTxt = cap ? (' · السقف ' + cap + ' كريديت' + (total > cap ? ' ⚠️ التكلفة أعلى من السقف' : ' ✅ داخل السقف')) : ' · بدون سقف';
-    $('kie-cost').textContent = 'التكلفة التقديرية: ' + total.toFixed(1) + ' كريديت (' + n + ' مشهد × ' + per.toFixed(1) + ' كريديت)' + capTxt;
-  }
-  ['set-kie-tool', 'set-kie-quality', 'set-kie-scenes', 'set-kie-cap', 'set-duration'].forEach(function (id) {
-    $(id).addEventListener('input', updateKieCost);
-    $(id).addEventListener('change', updateKieCost);
-  });
-  $('set-kie-enabled').addEventListener('change', updateKieBadge);
-
-  /* ---------- script generation from idea ---------- */
-  function makeScriptFromIdea() {
-    var idea = $('set-idea').value.trim();
-    var lang = $('set-lang').value;
-    var mode = $('set-mode').value;
-    var sec = parseInt($('set-duration').value, 10) || 50;
-    var nScenes = scenesForDuration(sec);
-    var totalWords = wordsForDuration(sec);
-    if (!idea) { $('script-gen-note').innerHTML = '⚠️ اكتب الفكرة الأول.'; return; }
-
-    var isEn = lang === 'en';
-    var ideaClean = idea.replace(/\s+/g, ' ').trim();
-    var stop = { 'في':'1','من':'1','على':'1','عن':'1','إلى':'1','الى':'1','اللي':'1','الذي':'1','التي':'1','كان':'1','كانت':'1','مع':'1','بعد':'1','قبل':'1','كل':'1','إن':'1','أن':'1','هو':'1','هي':'1','ده':'1','دي':'1','the':'1','and':'1','that':'1','with':'1','from':'1','this':'1','into':'1','about':'1','when':'1','then':'1','they':'1','have':'1','will':'1','your':'1','their':'1' };
-    var rawWords = ideaClean.replace(/[^\u0600-\u06FFa-zA-Z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
-    var keys = rawWords.filter(function (w) { return w.length > 3 && !stop[w.toLowerCase()]; });
-    var k1 = keys[0] || (isEn ? 'the secret' : 'السر');
-    var k2 = keys[1] || (isEn ? 'the note' : 'الورقة');
-    var k3 = keys[2] || (isEn ? 'the place' : 'المكان');
-
-    var beats, prompts;
-    if (isEn) {
-      beats = [
-        'It started like this: ' + ideaClean + '.',
-        'Salma was there and saw it happen with her own eyes.',
-        'She moved closer and looked again to be sure.',
-        'The same thing happened again, but clearer this time.',
-        'She asked the person next to her, but he saw nothing.',
-        'Salma stayed quiet and decided to watch alone.',
-        'The next day it happened again at the exact same time.',
-        'She wrote every detail on paper and drew the place.',
-        'She noticed one thing missing from the picture.',
-        'She went back at night with her phone recording.',
-        'The recording had a voice that was not there in real life.',
-        'She played it again, and the voice said her name.',
-        'Salma was scared, but she opened the door anyway.',
-        'Inside, ' + k1 + ' was waiting for her, calm and familiar.',
-        'It said: "You saw what no one else saw, so I came to you."',
-        'She asked: "Who are you?" It said: "The part you forgot."',
-        'Salma remembered something she had buried for years.',
-        'The memory came back all at once and everything made sense.',
-        'She understood that ' + ideaClean + ' was a message, not a coincidence.',
-        'She closed the phone and deleted the recording.',
-        'In the morning she returned and found ' + k2 + ' in the same spot.',
-        'She took it with her and felt the story was finally over.',
-        'From that day on, nothing strange happened again.',
-        'Salma knew what she saw was real, and she finally understood.'
-      ];
-      prompts = [
-        'cinematic opening shot, ' + ideaClean + ', moody lighting, film still',
-        'a young woman watching something strange in a dim street, cinematic, film still',
-        'close-up of a woman leaning in to look again, tense mood, cinematic',
-        'the same scene repeating, clearer and brighter, cinematic film still',
-        'woman asking a passerby who looks confused, night street, cinematic',
-        'woman standing alone watching quietly, dark moody lighting, cinematic',
-        'next day, same place, same time, clock visible, cinematic film still',
-        'woman writing notes and sketching a place on paper, warm lamp light, cinematic',
-        'close-up of a paper drawing with one missing detail, cinematic',
-        'woman at night holding a phone recording, dark street, cinematic',
-        'phone screen showing an audio recording, eerie glow, cinematic',
-        'woman listening to headphones, shocked expression, cinematic close-up',
-        'woman opening an old door in the dark, cinematic film still',
-        'a familiar figure waiting inside a dim room, cinematic film still',
-        'two people talking face to face in a quiet room, cinematic',
-        'close-up of a calm face speaking, dramatic lighting, cinematic',
-        'woman remembering a childhood memory, soft flashback light, cinematic',
-        'flashback scene of a past moment, warm faded colors, cinematic',
-        'woman understanding the truth, wide shot, cinematic film still',
-        'woman deleting a recording on her phone, close-up, cinematic',
-        'morning light, woman returning to the same spot, cinematic film still',
-        'woman holding a small object, relieved expression, cinematic',
-        'quiet normal street in daylight, peaceful mood, cinematic',
-        'woman looking at the horizon, calm and resolved, cinematic film still'
-      ];
-    } else {
-      beats = [
-        'اللي حصل بدأ كده: ' + ideaClean + '.',
-        'سلمى كانت موجودة في المكان، وشافت ده بعينها.',
-        'قرّبت أكتر وبصّت تاني عشان تتأكد.',
-        'نفس الحاجة حصلت تاني، بس المرة دي كانت أوضح.',
-        'سألت اللي جنبها، قالها إنه مش شايف حاجة.',
-        'سلمى سكتت، وقررت تراقب لوحدها.',
-        'تاني يوم، نفس الحاجة حصلت في نفس الوقت بالظبط.',
-        'كتبت كل التفاصيل في ورقة، ورسمت المكان.',
-        'لقت إن في حاجة واحدة ناقصة من الصورة.',
-        'رجعت للمكان بالليل، والموبايل بيسجّل.',
-        'التسجيل طلع فيه صوت مش موجود في الواقع.',
-        'شغّلت التسجيل تاني، والصوت كان بيقول اسمها.',
-        'سلمى خافت، بس فتحت الباب وكمّلت.',
-        'جوه، لقت ' + k1 + ' مستنيها، وهادئ ومألوف.',
-        'قالها: «إنت شفتي اللي محدش شافه، وعشان كده جيتلك».',
-        'سألته: «إنت مين؟» قالها: «أنا الجزء اللي نسيته».',
-        'سلمى افتكرت حاجة قديمة كانت مدفونة من سنين.',
-        'الذكرى رجعت كلها مرة واحدة، وكل حاجة بقت واضحة.',
-        'فهمت إن ' + ideaClean + ' كان رسالة مش مصادفة.',
-        'قفلت الموبايل، ومسحت التسجيل.',
-        'الصبح، رجعت للمكان تاني، ولقت ' + k2 + ' في نفس المكان.',
-        'خدته معاها، وحسّت إن الحكاية خلصت.',
-        'من يومها، مفيش حاجة غريبة حصلت تاني.',
-        'سلمى عرفت إن اللي شافته كان حقيقي، وإنها فهمت أخيرًا.'
-      ];
-      prompts = [
-        'cinematic opening shot, ' + ideaClean + ', moody lighting, film still',
-        'a young Egyptian woman watching something strange in a dim street, cinematic, film still',
-        'close-up of a woman leaning in to look again, tense mood, cinematic',
-        'the same scene repeating, clearer and brighter, cinematic film still',
-        'woman asking a passerby who looks confused, night street, cinematic',
-        'woman standing alone watching quietly, dark moody lighting, cinematic',
-        'next day, same place, same time, clock visible, cinematic film still',
-        'woman writing notes and sketching a place on paper, warm lamp light, cinematic',
-        'close-up of a paper drawing with one missing detail, cinematic',
-        'woman at night holding a phone recording, dark street, cinematic',
-        'phone screen showing an audio recording, eerie glow, cinematic',
-        'woman listening to headphones, shocked expression, cinematic close-up',
-        'woman opening an old door in the dark, cinematic film still',
-        'a familiar figure waiting inside a dim room, cinematic film still',
-        'two people talking face to face in a quiet room, cinematic',
-        'close-up of a calm face speaking, dramatic lighting, cinematic',
-        'woman remembering a childhood memory, soft flashback light, cinematic',
-        'flashback scene of a past moment, warm faded colors, cinematic',
-        'woman understanding the truth, wide shot, cinematic film still',
-        'woman deleting a recording on her phone, close-up, cinematic',
-        'morning light, woman returning to the same spot, cinematic film still',
-        'woman holding a small object, relieved expression, cinematic',
-        'quiet normal street in daylight, peaceful mood, cinematic',
-        'woman looking at the horizon, calm and resolved, cinematic film still'
-      ];
-    }
-
-    // pick nScenes beats spread across the arc, never repeating a sentence
-    var picked = [];
-    var used = {};
-    for (var i = 0; i < nScenes; i++) {
-      var idx = Math.min(beats.length - 1, Math.round(i * (beats.length - 1) / Math.max(1, nScenes - 1)));
-      var text = beats[idx];
-      if (used[text]) {
-        for (var j = 0; j < beats.length; j++) { if (!used[beats[j]]) { text = beats[j]; idx = j; break; } }
-      }
-      used[text] = true;
-      picked.push({ text: text, image_prompt: prompts[idx] || prompts[0], image_url: '' });
-    }
-
-    // fit total words to the chosen duration without repeating any sentence
-    var perScene = Math.max(4, Math.round(totalWords / nScenes));
-    var lines = [];
-    var scenes = [];
-    for (var s = 0; s < picked.length; s++) {
-      var ws = picked[s].text.split(/\s+/).filter(Boolean);
-      if (ws.length > perScene) ws = ws.slice(0, perScene);
-      var t = ws.join(' ');
-      lines.push(t);
-      scenes.push({ text: t, image_prompt: picked[s].image_prompt, image_url: '' });
-    }
-
-    if (isEn) {
-      $('set-title').value = 'KATY — ' + ideaClean.slice(0, 50);
-      $('set-desc').value = 'A short ' + (mode === 'dialogue' ? 'dialogue' : 'cinematic') + ' story: ' + ideaClean;
-      $('set-tags').value = '#story #mystery #shorts #KATY';
-    } else {
-      $('set-title').value = 'KATY — ' + ideaClean.slice(0, 50);
-      $('set-desc').value = 'قصة ' + (mode === 'dialogue' ? 'حوار' : 'سينمائية') + ' قصيرة: ' + ideaClean;
-      $('set-tags').value = '#قصة #غموض #شورت #KATY';
-    }
-
-    $('set-script').value = lines.join('\n');
-    renderScenes(scenes);
-    state.approved = false;
-    setLS(APPROVED_KEY, '0');
-    $('script-gen-note').innerHTML = '✅ اتكتب سكريبت ' + nScenes + ' مشهد ≈ ' + totalWords + ' كلمة للمدة ' + sec + ' ثانية. راجعه وعدّله، وبعدها اضغط «إنشاء الفيديو الآن» للموافقة.';
-  }
-  $('btn-make-script').addEventListener('click', makeScriptFromIdea);
-
-  /* ---------- save settings ---------- */
-  $('btn-save-settings').addEventListener('click', function () {
-    var cfg = collect();
-    setLS(CFG_KEY, JSON.stringify(cfg));
-    state.cfg = cfg;
-    $('set-note').innerHTML = '✅ <b>اتحفظت الإعدادات</b> — ' + nowStr() + ' · ' + cfg.scenes.length + ' مشهد · المدة ' + cfg.duration_sec + ' ثانية · اللغة ' + (cfg.language === 'en' ? 'English' : 'عربي');
-  });
-  $('btn-reset-settings').addEventListener('click', function () {
-    delLS(CFG_KEY);
-    fill(DEFAULT);
-    $('set-note').innerHTML = '↺ رجعت للافتراضي.';
-  });
-  $('btn-copy-config').addEventListener('click', function () {
-    var txt = JSON.stringify(collect(), null, 2);
-    var b = this, orig = b.innerHTML;
-    function done() { b.innerHTML = '✅ تم النسخ'; setTimeout(function () { b.innerHTML = orig; }, 1600); }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(function () {});
-  });
-  $('btn-add-scene').addEventListener('click', function () {
-    $('set-scenes').appendChild(sceneRow({ text: '', image_prompt: '', image_url: '' }));
-  });
-  $('btn-settings').addEventListener('click', function () {
-    var panel = $('p-settings');
-    var isOpen = panel.classList.contains('open');
-    document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('open'); });
-    document.querySelectorAll('.btn[data-panel]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
-    if (!isOpen) {
-      panel.classList.add('open');
-      setTimeout(function () { panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
-    }
-  });
-
-  /* ---------- build now ---------- */
-  function ghHeaders(token) {
-    return { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
-  }
   function b64utf8(str) {
     var bytes = new TextEncoder().encode(str);
     var bin = '';
@@ -963,94 +390,112 @@
     return btoa(bin);
   }
 
-  $('btn-build-now').addEventListener('click', function () {
-    var btn = this;
-    var cfg = collect();
-    setLS(CFG_KEY, JSON.stringify(cfg));
-    state.cfg = cfg;
+  function ghHeaders(token) {
+    return {
+      'Authorization': 'Bearer ' + token,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    };
+  }
 
-    var token = getToken();
+  /* Events */
+  $('set-duration').addEventListener('change', updateDurInfo);
+  $('set-lang').addEventListener('change', syncVoiceWithLang);
+  $('set-kie-enabled').addEventListener('change', updateKieBadge);
+  $('btn-refresh-video').addEventListener('click', loadLastVideo);
+
+  $('btn-toggle-adv').addEventListener('click', function () {
+    var p = $('p-adv');
+    var open = p.classList.toggle('open');
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    $('adv-arrow').textContent = open ? '⌄' : '‹';
+  });
+
+  $('btn-save-token').addEventListener('click', function () {
+    var v = ($('set-token').value || '').trim();
+    if (!v) { $('token-note').textContent = '⚠️ اكتب المفتاح الأول.'; return; }
+    setLS(TOKEN_KEY, v);
+    showTokenState();
+  });
+
+  $('btn-clear-token').addEventListener('click', function () {
+    delLS(TOKEN_KEY);
+    $('set-token').value = '';
+    showTokenState();
+  });
+
+  $('btn-run-now').addEventListener('click', function () {
+    var btn = this;
+    var cfg = collectConfig();
+    if (!cfg.idea) {
+      setStatus('⚠️ اكتب فكرة الفيديو الأول فوق وبعدين اضغط «تشغيل الآن».', 'warn');
+      $('set-idea').focus();
+      return;
+    }
+
+    setLS(CFG_KEY, JSON.stringify(cfg));
+    var token = (getLS(TOKEN_KEY) || '').trim();
     if (!token) {
-      $('set-note').innerHTML = '⚠️ <b>حط التوكن الأول</b> — اكتبه في خانة GitHub Token واضغط «حفظ التوكن».';
-      $('p-settings').classList.add('open');
-      return;
-    }
-    if (!cfg.script && !cfg.scenes.length) {
-      $('set-note').innerHTML = '⚠️ اكتب الفكرة واضغط «اعمل السكريبت من الفكرة» الأول، وراجعه قبل إنشاء الفيديو.';
-      $('p-settings').classList.add('open');
-      return;
-    }
-    if (!state.approved) {
-      state.approved = true;
-      setLS(APPROVED_KEY, '1');
-      $('set-note').innerHTML = '👀 <b>راجع السكريبت والمشاهد فوق.</b> اضغط «إنشاء الفيديو الآن» مرة تانية للتأكيد والبدء.';
-      $('p-settings').classList.add('open');
+      $('p-adv').classList.add('open');
+      $('btn-toggle-adv').setAttribute('aria-expanded', 'true');
+      $('adv-arrow').textContent = '⌄';
+      setStatus('⚠️ الصق مفتاح جيت هب مرة واحدة في «إعدادات إضافية» واضغط حفظ، وبعدها اضغط «تشغيل الآن».', 'warn');
+      $('set-token').focus();
       return;
     }
 
     btn.disabled = true;
-    $('set-note').innerHTML = '⏳ <b>جاري الرفع...</b>';
+    btn.textContent = '⏳ جاري إرسال الفكرة وبدء الفيديو...';
+    setStatus('⏳ جاري حفظ الفكرة وبدء كتابة القصة وإنشاء الفيديو تلقائياً...', '');
+
     var apiBase = 'https://api.github.com/repos/' + REPO_OWNER + '/' + REPO_NAME;
     var headers = ghHeaders(token);
 
     fetch(apiBase + '/contents/config.json?ref=main', { headers: headers, cache: 'no-store' })
       .then(function (r) {
-        if (!r.ok) throw new Error('قراءة config.json فشلت (HTTP ' + r.status + ')');
+        if (!r.ok) throw new Error('تعذّرت قراءة الإعدادات (رقم ' + r.status + ') — اتأكد من صلاحية المفتاح.');
         return r.json();
       })
       .then(function (file) {
         return fetch(apiBase + '/contents/config.json', {
-          method: 'PUT', headers: headers,
-          body: JSON.stringify({ message: 'config: update from KATY settings panel', content: b64utf8(JSON.stringify(cfg, null, 2)), sha: file.sha, branch: 'main' })
+          method: 'PUT',
+          headers: headers,
+          body: JSON.stringify({
+            message: 'update: new idea from KATY UI',
+            content: b64utf8(JSON.stringify(cfg, null, 2)),
+            sha: file.sha,
+            branch: 'main'
+          })
         });
       })
       .then(function (r) {
-        if (!r.ok) return r.text().then(function (t) { throw new Error('رفع config.json فشل (HTTP ' + r.status + ') ' + t); });
-        return r.json();
-      })
-      .then(function () {
-        $('set-note').innerHTML = '✅ <b>تم الرفع</b> — جاري تشغيل الفيديو...';
+        if (!r.ok) throw new Error('تعذّر حفظ الفكرة (رقم ' + r.status + ').');
         return fetch(apiBase + '/actions/workflows/' + WORKFLOW_FILE + '/dispatches', {
-          method: 'POST', headers: headers, body: JSON.stringify({ ref: 'main' })
+          method: 'POST',
+          headers: headers,
+          body: JSON.stringify({ ref: 'main' })
         });
       })
       .then(function (r) {
-        if (r.status !== 204 && !r.ok) return r.text().then(function (t) { throw new Error('تشغيل الـ workflow فشل (HTTP ' + r.status + ') ' + t); });
-        $('set-note').innerHTML = '🚀 <b>تم تشغيل الفيديو</b> — الـ workflow «KATY Short» اشتغل على branch main. الفيديو هيظهر في shorts/ بعد شوية.';
-        state.approved = false;
-        setLS(APPROVED_KEY, '0');
+        if (r.status !== 204 && !r.ok) throw new Error('تعذّر تشغيل إنشاء الفيديو (رقم ' + r.status + ').');
+        setStatus(
+          '🚀 تم بدء إنشاء الفيديو بنجاح!\n' +
+          'النظام دلوقتي بيكتب القصة المترابطة، ويولّد الصور المجانية، ويركّب صوت البنت المصرية.\n' +
+          'استنى دقايق وبعدين اضغط «تحديث الفيديو» تحت عشان تتفرج عليه وتنزّله.',
+          'ok'
+        );
       })
       .catch(function (err) {
-        $('set-note').innerHTML = '❌ <b>خطأ:</b> ' + esc(err && err.message ? err.message : String(err));
+        setStatus('❌ حصل خطأ: ' + (err && err.message ? err.message : String(err)), 'err');
       })
-      .then(function () { btn.disabled = false; });
+      .then(function () {
+        btn.disabled = false;
+        btn.textContent = '▶ تشغيل الآن';
+      });
   });
 
-  /* ---------- KIE task resume (saved Task IDs) ---------- */
-  function resumeKieTasks() {
-    var tasks = {};
-    try { tasks = JSON.parse(getLS(KIE_TASKS_KEY) || '{}'); } catch (e) {}
-    var ids = Object.keys(tasks);
-    if (!ids.length) return;
-    var key = getKieKey();
-    if (!key) return;
-    ids.forEach(function (k) {
-      var t = tasks[k];
-      if (!t || !t.taskId || t.status === 'done' || t.status === 'failed') return;
-      fetch('https://api.kie.ai/api/v1/jobs/recordInfo?taskId=' + encodeURIComponent(t.taskId), { headers: { 'Authorization': 'Bearer ' + key } })
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          var st = ((d.data && d.data.state) || '').toLowerCase();
-          if (st === 'success' || st === 'succeeded' || st === 'completed') t.status = 'done';
-          else if (st === 'fail' || st === 'failed' || st === 'error') t.status = 'failed';
-          setLS(KIE_TASKS_KEY, JSON.stringify(tasks));
-        })
-        .catch(function () {});
-    });
-  }
-  resumeKieTasks();
-
-  loadConfig();
+  loadInitial();
+  loadLastVideo();
 })();
 </script>
 </body>

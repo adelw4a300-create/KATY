@@ -6,46 +6,16 @@
   "language": "ar",
   "duration_sec": 50,
   "voice": "ar-EG-SalmaNeural",
-  "voice_rate": "-8%",
-  "title": "اتصل بنفسه من بكرة وحذّره من اللي هيخبط على الباب",
-  "intro_sub": "قصة غامضة · ٥٠ ثانية",
-  "outro_sub": "فيديو واحد كل يوم",
+  "voice_rate": "+0%",
+  "auto_generate": true,
+  "title": "كاتي",
+  "intro_sub": "قصة قصيرة · 50 ثانية",
+  "outro_sub": "فيديو جديد كل يوم",
   "idea": "رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من شيء سيحدث غداً",
-  "character": "رجل مصري في أوائل الثلاثينات، شعر أسود قصير، تيشيرت رمادي",
-  "script": "اللي حصل بدأ كده: رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة\nسلمى سكتت، وقررت تراقب لوحدها.\nرجعت للمكان بالليل، والموبايل بيسجّل.\nقالها: «إنت شفتي اللي محدش شافه، وعشان كده جيتلك».\nفهمت إن رجل يتلقى كل ليلة مكالمة من رقم هاتفه نفسه، وصوته في المكالمة يحذره من\nسلمى عرفت إن اللي شافته كان حقيقي، وإنها فهمت أخيرًا.",
-  "scenes": [
-    {
-      "text": "الساعة اتنين بالليل، موبايله رن فجأة، والرقم اللي ظهر على الشاشة كان رقمه هو.",
-      "image_prompt": "Egyptian man in his early thirties, short black hair, grey t-shirt, waking up in a dark bedroom, glowing phone ringing beside him, blue night light, cinematic",
-      "image_url": ""
-    },
-    {
-      "text": "رد وهو إيده بتترعش، فسمع صوته بيقوله: اسمعني كويس، أنا انت، بس من بكرة.",
-      "image_prompt": "Egyptian man in his early thirties, short black hair, grey t-shirt, holding phone to his ear with trembling hand, shocked face, dark room, cinematic",
-      "image_url": ""
-    },
-    {
-      "text": "الصوت قاله: بكرة الصبح متفتحش باب الشقة، مهما سمعت مين بيخبط بره.",
-      "image_prompt": "Egyptian man in his early thirties, short black hair, grey t-shirt, sitting on bed edge listening to phone, staring at closed apartment door, dark hallway, cinematic",
-      "image_url": ""
-    },
-    {
-      "text": "سأله بخوف: ليه؟ فسكت لحظة وقاله: عشان اللي هيخبط هيبقى شبهك بالظبط.",
-      "image_prompt": "Close up of Egyptian man in his early thirties, short black hair, grey t-shirt, terrified expression, phone at his ear, long shadow on wall behind him, cinematic",
-      "image_url": ""
-    },
-    {
-      "text": "المكالمة قطعت، وبص في الموبايل لقى التاريخ اتغير وبقى بكرة فعلاً.",
-      "image_prompt": "Egyptian man in his early thirties, short black hair, grey t-shirt, looking down at phone screen in darkness, face lit by screen light, worried, cinematic",
-      "image_url": ""
-    },
-    {
-      "text": "وفي نفس اللحظة، سمع خبط هادي على باب الشقة، وقلبه وقف.",
-      "image_prompt": "Closed apartment door from inside in darkness, door handle slowly turning, faint light under the door, scary mood, cinematic",
-      "image_url": ""
-    }
-  ],
-  "description": "مكالمة جاتله من رقمه هو، والصوت كان صوته. التحذير كان واضح: متفتحش الباب. بس الخبط بدأ فعلاً.",
+  "character": "",
+  "script": "",
+  "scenes": [],
+  "description": "",
   "hashtags": "#قصة #غموض #شورت #KATY",
   "kie": {
     "enabled": false,
